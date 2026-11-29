@@ -44,7 +44,7 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 <a class="brand" href="./">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a>
 <button class="kick-top-status" id="kickTopStatus" type="button">SIGN IN WITH KICK</button>
 <div class="links">
-<a href="./">Home</a><a href="./leaderboard/">Leaderboard</a><a href="./slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="./slotbuddy/giveaway.html">Keyword Giveaway</a><a href="./slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="./tournament/">Tournament</a><a href="./tournament/predictions/">Bracket Guesses</a><a href="./cozies/">Cozies</a><a id="nameWheelNav" href="./slotbuddy/name-wheel.html" hidden>Name Wheel</a>
+<a href="./">Home</a><a href="./leaderboard/">Leaderboard</a><a href="./cozies/">Cozies</a><a href="./slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="./slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="./tournament/">Tournament</a><a href="./tournament/predictions/">Bracket Guesses</a><a id="dashboardNav" href="./slotbuddy/dashboard.html" hidden>Dashboard</a>
 </div></nav></header>
 <main class="wrap">
 <section class="hero">
@@ -75,7 +75,7 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 </script>
 
 <script>
-(async()=>{const link=document.getElementById("nameWheelNav"),key=localStorage.getItem("slotbuddy_kick_session");if(!key||!link)return;try{const r=await fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",session_key:key})});const d=await r.json();if(d.ok&&(d.user?.role==="owner"||d.user?.role==="moderator")){document.body.classList.add("slotbuddy-manager");link.hidden=false;}}catch{}})();
+(async()=>{const link=document.getElementById("nameWheelNav"),key=localStorage.getItem("slotbuddy_kick_session");if(!key||!link)return;try{const r=await fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",session_key:key})});const d=await r.json();if(d.ok&&(d.user?.role==="owner"||d.user?.role==="moderator")){document.body.classList.add("slotbuddy-manager");link.hidden=false;const dashboard=document.getElementById("dashboardNav");if(dashboard)dashboard.hidden=false;}}catch{}})();
 </script>
 <script id="kick-top-status-script">
 (()=> {
