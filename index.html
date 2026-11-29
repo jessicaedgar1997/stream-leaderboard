@@ -74,8 +74,29 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 (()=>{const paint=()=>{document.querySelectorAll('button,.btn,input[type="button"],input[type="submit"]').forEach(b=>{const t=(b.textContent||b.value||"").trim().toUpperCase();b.classList.remove("is-on","is-off");if(/\bON\s*$/.test(t)||b.id==="openEntries"||b.id==="openRound")b.classList.add("is-on");else if(/\bOFF\s*$/.test(t)||b.id==="closeEntries"||b.id==="closeRound")b.classList.add("is-off");});};paint();new MutationObserver(paint).observe(document.documentElement,{subtree:true,childList:true,characterData:true});})();
 </script>
 
-<script>
-(async()=>{const link=document.getElementById("nameWheelNav"),key=localStorage.getItem("slotbuddy_kick_session");if(!key||!link)return;try{const r=await fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",session_key:key})});const d=await r.json();if(d.ok&&(d.user?.role==="owner"||d.user?.role==="moderator")){document.body.classList.add("slotbuddy-manager");link.hidden=false;const dashboard=document.getElementById("dashboardNav");if(dashboard)dashboard.hidden=false;}}catch{}})();
+<script id="private-dashboard-access">
+(async()=>{
+  const dashboard=document.getElementById("dashboardNav");
+  const key=localStorage.getItem("slotbuddy_kick_session");
+  if(!dashboard||!key)return;
+  try{
+    const response=await fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"resume",session_key:key})
+    });
+    const data=await response.json();
+    const role=String(data.user?.role||"").toLowerCase();
+    if(response.ok&&data.ok&&data.user&&(role==="owner"||role==="moderator")){
+      document.body.classList.add("slotbuddy-manager");
+      dashboard.hidden=false;
+    }else{
+      dashboard.hidden=true;
+    }
+  }catch{
+    dashboard.hidden=true;
+  }
+})();
 </script>
 <script id="kick-top-status-script">
 (()=> {
