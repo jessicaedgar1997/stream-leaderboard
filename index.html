@@ -40,7 +40,7 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 </style>
 <style id="site-global-header-style">
 .site-global-header{position:sticky;top:0;z-index:99999;width:100%;padding:10px 14px;margin:0 0 18px;background:rgba(9,13,29,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(101,223,255,.38);box-shadow:0 8px 26px rgba(0,0,0,.3);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.site-global-header .sgh-inner{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.site-global-header .sgh-inner{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand status" "links links";align-items:center;gap:10px 14px}.site-global-header .sgh-brand{grid-area:brand}.site-global-header .sgh-links{grid-area:links;margin:0}.site-global-header .sgh-status{grid-area:status;justify-self:end;margin-left:0}
 .site-global-header .sgh-brand{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:1000;letter-spacing:.035em;font-size:1rem;white-space:nowrap}
 .site-global-header .sgh-brand .pink{color:#ff39b9}.site-global-header .sgh-brand .blue{color:#65dfff}
 .site-global-header .sgh-links{display:flex;align-items:center;gap:6px;flex:1 1 600px;flex-wrap:wrap}
