@@ -10,6 +10,10 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 0%,#183b68 0,transparent 32%),radial-gradient(circle at 92% 8%,#642052 0,transparent 32%),radial-gradient(circle at 50% 90%,#29184c 0,transparent 38%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:18px}
 .topbar{position:sticky;top:0;z-index:10;background:#0b0a19eF;backdrop-filter:blur(14px);border-bottom:1px solid #49345f}.nav{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{font-size:1.15rem;font-weight:1000;letter-spacing:.035em}.brand .pink{color:var(--pink)}.brand .blue{color:var(--blue)}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{padding:8px 11px;border:1px solid transparent;border-radius:999px;color:#e8ddf7;font-size:.84rem;font-weight:800}.links a:hover,.links a:focus{border-color:#73538f;background:#261b3b;color:white}
+.kick-top-status{flex:0 0 auto;border:1px solid #73538f!important;border-radius:999px;padding:9px 14px;font-size:.78rem;font-weight:950;white-space:nowrap;cursor:pointer;background:linear-gradient(100deg,#ff39b9,#65dfff)!important;color:#100d20!important;box-shadow:0 0 16px #ff39b933}
+.kick-top-status.is-signed{background:linear-gradient(100deg,#65dfff,#ff39b9)!important}
+.kick-top-status:disabled{opacity:1!important;cursor:default}
+@media(max-width:560px){.kick-top-status{margin-left:auto}.nav{justify-content:space-between}}
 .hero{text-align:center;padding:64px 12px 34px}.eyebrow{color:var(--blue);font-size:.76rem;font-weight:950;letter-spacing:.23em;text-transform:uppercase}.hero h1{font-size:clamp(2.6rem,8vw,5.7rem);line-height:.98;margin:13px 0;background:linear-gradient(95deg,var(--blue),#fff,var(--pink),var(--purple));background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #b54aff35)}.hero p{max-width:680px;margin:14px auto 0;color:var(--muted);font-size:1.05rem;line-height:1.65}.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;font-weight:950;color:#130d22;background:linear-gradient(100deg,var(--blue),#fff,var(--pink));box-shadow:0 0 22px #ff4fc833}.btn.alt{background:#241a3a;color:#fff;border:1px solid #73538f;box-shadow:none}
 .section-title{text-align:center;margin:24px 0 18px}.section-title h2{margin:0;color:var(--blue);font-size:clamp(1.3rem,4vw,1.8rem)}.section-title p{margin:7px 0 0;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{position:relative;overflow:hidden;min-height:205px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#211a3bF2,#131126F5);box-shadow:0 14px 35px #0005;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:var(--pink)}.card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-75px;top:-85px;background:var(--glow,var(--pink));filter:blur(55px);opacity:.2}.icon{font-size:2rem}.card h3{position:relative;margin:12px 0 7px;font-size:1.25rem}.card p{position:relative;margin:0;color:var(--muted);line-height:1.55;font-size:.93rem}.card .open{position:relative;display:inline-block;margin-top:18px;color:var(--blue);font-size:.82rem;font-weight:950;letter-spacing:.06em}.card.pink{--glow:var(--pink)}.card.blue{--glow:var(--blue)}.card.purple{--glow:var(--purple)}.card.soon{opacity:.86}.soon-label{display:inline-block;margin-top:15px;border:1px solid #73538f;border-radius:999px;padding:5px 9px;color:#e0caff;font-size:.7rem;font-weight:900;letter-spacing:.07em}
@@ -38,8 +42,9 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 <body>
 <header class="topbar"><nav class="nav" aria-label="Main navigation">
 <a class="brand" href="./">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a>
+<button class="kick-top-status" id="kickTopStatus" type="button">SIGN IN WITH KICK</button>
 <div class="links">
-<a href="./slotbuddy/#login">Sign in with Kick</a><a href="./">Home</a><a href="./leaderboard/">Leaderboard</a><a href="./slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="./slotbuddy/giveaway.html">Keyword Giveaway</a><a href="./slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="./tournament/">Tournament</a><a href="./tournament/predictions/">Bracket Guesses</a><a href="./cozies/">Cozies</a><a id="nameWheelNav" href="./slotbuddy/name-wheel.html" hidden>Name Wheel</a>
+<a href="./">Home</a><a href="./leaderboard/">Leaderboard</a><a href="./slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="./slotbuddy/giveaway.html">Keyword Giveaway</a><a href="./slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="./tournament/">Tournament</a><a href="./tournament/predictions/">Bracket Guesses</a><a href="./cozies/">Cozies</a><a id="nameWheelNav" href="./slotbuddy/name-wheel.html" hidden>Name Wheel</a>
 </div></nav></header>
 <main class="wrap">
 <section class="hero">
@@ -71,6 +76,38 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 
 <script>
 (async()=>{const link=document.getElementById("nameWheelNav"),key=localStorage.getItem("slotbuddy_kick_session");if(!key||!link)return;try{const r=await fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",session_key:key})});const d=await r.json();if(d.ok&&(d.user?.role==="owner"||d.user?.role==="moderator")){document.body.classList.add("slotbuddy-manager");link.hidden=false;}}catch{}})();
+</script>
+<script id="kick-top-status-script">
+(()=> {
+  const button=document.getElementById("kickTopStatus");
+  if(!button)return;
+  const loginUrl="./slotbuddy/#login";
+  const sessionKey=localStorage.getItem("slotbuddy_kick_session");
+  button.addEventListener("click",()=>{
+    if(button.dataset.signedIn!=="true") location.href=loginUrl;
+  });
+  if(!sessionKey)return;
+  button.disabled=true;
+  button.textContent="CHECKING KICK SIGN-IN…";
+  fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"resume",session_key:sessionKey})
+  }).then(async response=>{
+    const data=await response.json();
+    if(!response.ok||!data.ok||!data.user)throw new Error("Sign-in status unavailable");
+    button.dataset.signedIn="true";
+    button.classList.add("is-signed");
+    button.textContent="SIGNED IN · @"+String(data.user.username||"KICK USER");
+    button.title="Currently signed in to Kick. This button will not sign you out.";
+    button.setAttribute("aria-label",button.title);
+  }).catch(()=>{
+    // Keep the saved session untouched; the user can choose to sign in from the button.
+    button.disabled=false;
+    button.textContent="SIGN IN WITH KICK";
+    button.title="Check or start your Kick sign-in";
+  });
+})();
 </script>
 <style id="site-autumn-leaves-style">
 #siteAutumnLeaves{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}
