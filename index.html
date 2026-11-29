@@ -87,7 +87,9 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
     });
     const data=await response.json();
     const role=String(data.user?.role||"").toLowerCase();
-    if(response.ok&&data.ok&&data.user&&(role==="owner"||role==="moderator")){
+    const username=String(data.user?.username||"").replace(/^@/,"").toLowerCase();
+    const allowed=role==="owner"||role==="moderator"||username==="jessicaedgar1997"||username==="coreyedgar4";
+    if(response.ok&&data.ok&&data.user&&allowed){
       document.body.classList.add("slotbuddy-manager");
       dashboard.hidden=false;
     }else{
