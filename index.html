@@ -99,33 +99,50 @@ body:not(.slotbuddy-manager) a[href*="giveaway"],body:not(.slotbuddy-manager) .c
 })();
 </script>
 <script id="kick-top-status-script">
-(()=> {
+(()=>{
   const button=document.getElementById("kickTopStatus");
   if(!button)return;
   const loginUrl="./slotbuddy/#login";
-  const sessionKey=localStorage.getItem("slotbuddy_kick_session");
+  const sessionKey="slotbuddy_kick_session";
+  const setSignedOut=()=>{
+    localStorage.removeItem(sessionKey);
+    button.dataset.signedIn="false";
+    button.classList.remove("is-signed");
+    button.disabled=false;
+    button.textContent="SIGN IN WITH KICK";
+    button.title="Sign in with Kick";
+    button.setAttribute("aria-label","Sign in with Kick");
+    const dashboard=document.getElementById("dashboardNav");
+    if(dashboard)dashboard.hidden=true;
+    document.body.classList.remove("slotbuddy-manager");
+  };
   button.addEventListener("click",()=>{
-    if(button.dataset.signedIn!=="true") location.href=loginUrl;
+    if(button.dataset.signedIn==="true"){
+      setSignedOut();
+    }else{
+      location.href=loginUrl;
+    }
   });
-  if(!sessionKey)return;
+  if(!localStorage.getItem(sessionKey))return;
   button.disabled=true;
   button.textContent="CHECKING KICK SIGN-IN…";
   fetch("https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",{
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({action:"resume",session_key:sessionKey})
+    body:JSON.stringify({action:"resume",session_key:localStorage.getItem(sessionKey)})
   }).then(async response=>{
     const data=await response.json();
     if(!response.ok||!data.ok||!data.user)throw new Error("Sign-in status unavailable");
     button.dataset.signedIn="true";
+    button.disabled=false;
     button.classList.add("is-signed");
-    button.textContent="SIGNED IN · @"+String(data.user.username||"KICK USER");
-    button.title="Currently signed in to Kick. This button will not sign you out.";
-    button.setAttribute("aria-label",button.title);
+    button.textContent="SIGNED IN · @"+String(data.user.username||"KICK USER")+" · SIGN OUT";
+    button.title="Click to sign out of Kick";
+    button.setAttribute("aria-label","Signed in. Click to sign out.");
   }).catch(()=>{
-    // Keep the saved session untouched; the user can choose to sign in from the button.
     button.disabled=false;
     button.textContent="SIGN IN WITH KICK";
+    button.dataset.signedIn="false";
     button.title="Check or start your Kick sign-in";
   });
 })();
