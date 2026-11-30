@@ -1191,61 +1191,7 @@ document.addEventListener("click",function(event){
 
 
 
-<style id="site-autumn-leaves-style">
-#siteAutumnLeaves{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}
-#siteAutumnLeaves .site-autumn-leaf{position:absolute;top:-14vh;left:var(--x);display:block;line-height:1;font-size:var(--size);opacity:0;filter:drop-shadow(0 3px 5px #160d08aa);animation:siteAutumnFall var(--duration) ease-in-out var(--delay) infinite;will-change:transform;transform-origin:center}
-#siteAutumnLeaves .site-autumn-leaf:nth-child(3n){color:#bd4c24}
-#siteAutumnLeaves .site-autumn-leaf:nth-child(3n+1){color:#e6b34b}
-#siteAutumnLeaves .site-autumn-leaf:nth-child(3n+2){color:#a84b25}
-@keyframes siteAutumnFall{0%{opacity:0;transform:translate3d(0,-12vh,0) rotate(0deg) scale(.75)}8%{opacity:.92}22%{transform:translate3d(var(--d1),18vh,0) rotate(155deg) scale(1)}43%{transform:translate3d(var(--d2),42vh,0) rotate(390deg) scale(.9)}65%{transform:translate3d(var(--d3),67vh,0) rotate(590deg) scale(1.08)}84%{opacity:.9;transform:translate3d(var(--d4),91vh,0) rotate(810deg) scale(.92)}100%{opacity:0;transform:translate3d(var(--d5),116vh,0) rotate(1080deg) scale(.72)}}
-@media(prefers-reduced-motion:reduce){#siteAutumnLeaves .site-autumn-leaf{animation-duration:45s}}
 
-/* Keep the original hot-pink-to-sky-blue bracket design; improve black text contrast only. */
-.bracket,.bracket *{color:#000!important;text-shadow:0 0 2px #fff,0 0 5px #fff!important}
-.bracket .player,.bracket .player.empty:not(:empty),.bracket .player.winner{ text-shadow:0 0 2px #fff,0 0 6px #fff!important}
-.bracket .bracket-payout-editor input{color:#000!important;text-shadow:none!important}
-
-.bracket-buy-row .bracket-player-edit-toggle{position:relative;z-index:5;display:inline-flex!important;visibility:visible!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
-.bracket-player-details{position:relative;z-index:2}
-/* Keep each player's game, buy-in/edit control, and payout grouped beneath that game. */
-.match>.bracket-player-wrap{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
-.match>.bracket-player-wrap>.player{width:100%;max-width:100%;min-height:58px;justify-content:center;text-align:center;overflow-wrap:anywhere}
-.bracket-player-details{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;width:100%;text-align:center}
-.bracket-payout-line{display:block;width:100%;text-align:center}
-.bracket-buy-row{display:block!important;width:100%;text-align:center}.bracket-buy-line,.bracket-edit-line{display:block!important;width:100%;clear:both;text-align:center}.bracket-edit-line{margin-top:6px}.bracket-edit-line .bracket-player-edit-toggle{display:block!important;width:100%!important;margin:0 auto!important;float:none!important}
-.bracket-buy-row .bracket-buy{display:block;width:100%;text-align:center}
-.bracket-buy-row .bracket-player-edit-toggle{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%;min-height:34px;padding:7px 9px;font-size:.68rem}
-.bracket-player-details .bracket-buy,.bracket-player-details .bracket-payout{display:inline-block;font-size:.72rem;line-height:1.35}
-.match>.bracket-player-wrap>.bracket-player-editor{width:100%;box-sizing:border-box}
-/* Bracket player names and labels: black text, preserving the existing pink-to-blue styling. */
-.bracket .player,
-.bracket .player.winner,
-.bracket .player.empty:not(:empty),
-.bracket .player small{color:#000!important;text-shadow:none!important;-webkit-text-stroke:0!important;font-weight:950!important}
-.bracket .player{filter:none!important}
-
-/* Keep each side's edit control inside its own half of the match card. */
-.bracket .match{box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.bracket .match>.bracket-player-wrap{box-sizing:border-box;min-width:0;width:100%;max-width:100%;position:relative;isolation:isolate;overflow:visible}
-.bracket .match .bracket-player-details,
-.bracket .match .bracket-buy-row,
-.bracket .match .bracket-buy-line,
-.bracket .match .bracket-edit-line{box-sizing:border-box;min-width:0;width:100%;max-width:100%}
-.bracket .match .bracket-edit-line{display:block!important;position:relative;z-index:1;clear:both;margin-top:6px}
-.bracket .match .bracket-edit-line .bracket-player-edit-toggle{box-sizing:border-box!important;display:block!important;position:relative!important;inset:auto!important;float:none!important;flex:none!important;width:100%!important;max-width:100%!important;margin:0!important;white-space:normal;touch-action:manipulation}
-
-/* Bring the selected player's editor above the neighboring bracket column. */
-.bracket .match>.bracket-player-wrap:focus-within{z-index:50!important}
-.bracket .match>.bracket-player-wrap:focus-within .bracket-player-editor{position:relative!important;z-index:60!important;width:100%!important;max-width:100%!important}
-.bracket .match>.bracket-player-wrap .bracket-player-editor:not([hidden]){position:relative;z-index:60}
-
-/* Make buy-in amounts as clear and prominent as payout amounts. */
-.bracket .bracket-player-details .bracket-buy{display:inline-block!important;color:#000!important;background:#f5f7fb!important;border:1px solid #d5dbea;border-radius:6px;padding:4px 7px;font-weight:950;font-size:.78rem;line-height:1.35;text-shadow:none!important}
-</style>
-<div id="siteAutumnLeaves" aria-hidden="true"></div>
-<script id="site-autumn-leaves-script">
-(()=>{const layer=document.getElementById("siteAutumnLeaves");if(!layer||layer.dataset.ready)return;layer.dataset.ready="1";const leaves=["🍂","🍁","🍃","🍂","🍁","🍂","🍃","🍁"];for(let i=0;i< 45;i++){const leaf=document.createElement("span");leaf.className="site-autumn-leaf";leaf.textContent=leaves[i%leaves.length];leaf.style.setProperty("--x",((i*37)%100)+"vw");leaf.style.setProperty("--size",(21+(i*13)%26)+"px");leaf.style.setProperty("--duration",(10+(i*7)%13)+"s");leaf.style.setProperty("--delay",(-((i*5)%22))+"s");for(let j=1;j<=5;j++)leaf.style.setProperty("--d"+j,(((i*(j*17+13))%(220+j*25))-(110+j*12))+"px");layer.appendChild(leaf)}})();
-</script>
 <style id="slotbuddy-bracket-remove-button-style">
 #tournament .bracket-head{position:relative!important;z-index:100002!important}
 #tournament .bracket-head>.actions{position:relative!important;z-index:100003!important;pointer-events:auto!important}
@@ -1362,4 +1308,4 @@ const showSignedOut=()=>{btn.textContent="SIGN IN";btn.dataset.signedIn="false";
 btn.addEventListener("click",()=>{if(btn.dataset.signedIn==="true"){localStorage.removeItem(KEY);showSignedOut();document.body.classList.remove("slotbuddy-manager");if(location.pathname.endsWith("/slotbuddy/dashboard.html"))location.href="https://jessicaedgar1997.github.io/stream-leaderboard/";}else location.href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/#login";});
 (async()=>{const key=localStorage.getItem(KEY);if(!key){showSignedOut();return;}try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",session_key:key})});const d=await r.json();if(!r.ok||!d.ok||!d.user){showSignedOut();return;}const username=String(d.user.username||"").replace(/^@/,"");btn.dataset.signedIn="true";btn.textContent="SIGN OUT";const role=String(d.user.role||"").toLowerCase();const allowed=role==="owner"||role==="moderator"||username.toLowerCase()==="jessicaedgar1997"||username.toLowerCase()==="coreyedgar4";if(dash)dash.hidden=!allowed;if(allowed)document.body.classList.add("slotbuddy-manager");}catch(e){showSignedOut();}})();
 })();
-</script></body></html>
+</script><style id="site-snowflakes-style">#siteSnowflakes{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}#siteSnowflakes .site-snowflake{position:absolute;top:-12vh;left:var(--x);display:block;color:#fff;font-size:var(--size);line-height:1;opacity:0;text-shadow:0 0 7px #bfeaff,0 0 14px #7dcfff;animation:siteSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}@keyframes siteSnowFall{0%{opacity:0;transform:translate3d(0,-10vh,0) rotate(0deg)}8%{opacity:.82}50%{transform:translate3d(var(--drift),52vh,0) rotate(180deg)}92%{opacity:.78}100%{opacity:0;transform:translate3d(var(--drift2),112vh,0) rotate(360deg)}}@media(prefers-reduced-motion:reduce){#siteSnowflakes .site-snowflake{animation-duration:40s}}</style><div id="siteSnowflakes" aria-hidden="true"></div><script id="site-snowflakes-script">(()=>{const layer=document.getElementById("siteSnowflakes");if(!layer||layer.dataset.ready)return;layer.dataset.ready="1";for(let i=0;i<36;i++){const flake=document.createElement("span");flake.className="site-snowflake";flake.textContent=i%4===0?"❅":"❄";flake.style.setProperty("--x",((i*37)%100)+"vw");flake.style.setProperty("--size",(10+(i*11)%17)+"px");flake.style.setProperty("--duration",(12+(i*7)%15)+"s");flake.style.setProperty("--delay",(-((i*5)%25))+"s");flake.style.setProperty("--drift",(((i*29)%150)-75)+"px");flake.style.setProperty("--drift2",(((i*43)%190)-95)+"px");layer.appendChild(flake)}})();</script></body></html>
