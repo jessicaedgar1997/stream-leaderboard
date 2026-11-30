@@ -29,7 +29,13 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 @media(max-width:760px){.site-global-header .sgh-inner{gap:9px}.site-global-header .sgh-links{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 6px}.site-global-header .sgh-links a{font-size:.74rem;padding:7px 10px}.site-global-header .sgh-status{margin-left:auto}}
 </style><style id="site-legacy-nav-hide">body>main.wrap>header.top{display:none!important}</style></head><body><header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="https://jessicaedgar1997.github.io/stream-leaderboard/">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><nav class="sgh-links" aria-label="Main site navigation"><a href="https://jessicaedgar1997.github.io/stream-leaderboard/">Home</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/leaderboard/">Leaderboard</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/cozies/">Cozies</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/giveaway.html">Keyword Giveaway</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/name-wheel.html">Wheel of Names</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/">Tournament</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/predictions/">Bracket Guesses</a><a id="globalDashboardLink" href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/dashboard.html" hidden>Dashboard</a></nav><button class="sgh-status" id="globalKickStatus" type="button">SIGN IN WITH KICK</button></div></header><main class="wrap">
 <header class="top"><div class="brand">⚡ SLOT<span>BUDDY</span> · ORGANIZER</div><div class="nav"><a href="./">Sign-in page</a></div></header>
-<section class="panel"><h1 style="margin:0 0 6px">💗 Sign-in Dashboard 💙</h1><p class="muted" style="margin:0">Private organizer view of Kick accounts that have signed in to SlotBuddy.</p>
+<section class="panel"><h1 style="margin:0 0 6px">💗 Sign-in Dashboard 💙</h1><p class="muted" style="margin:0 0 16px">Private organizer view of Kick accounts that have signed in to SlotBuddy.</p><section class="panel" id="signed-in-dropdown-panel">
+<details class="signed-dropdown" id="signedInDropdown">
+<summary><span>🟢 Currently Signed-In Names</span><strong id="signedInCount">Loading…</strong></summary>
+<ul id="signedInNames" aria-live="polite"><li class="empty">Loading signed-in accounts…</li></ul>
+</details>
+<p class="muted" style="margin:10px 0 0">Open this dropdown to see the Kick usernames that are currently signed in.</p>
+</section>
 <div class="stats"><div class="stat"><strong id="total">—</strong><span class="muted">Total accounts</span></div><div class="stat"><strong id="active">—</strong><span class="muted">Currently signed in</span></div><div class="stat"><strong id="visits">—</strong><span class="muted">Total sign-ins</span></div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="refresh" type="button">Refresh list</button><span class="muted" id="updated">Manual refresh · Waiting for organizer access…</span></div><div class="status" id="status" role="status" aria-live="polite"></div></section>
 <section class="panel" id="dashboard-shortcuts">
@@ -50,13 +56,7 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 </article>
 </div>
 </section>
-<section class="panel" id="signed-in-dropdown-panel">
-<details class="signed-dropdown" id="signedInDropdown">
-<summary><span>🟢 Currently Signed-In Names</span><strong id="signedInCount">Loading…</strong></summary>
-<ul id="signedInNames" aria-live="polite"><li class="empty">Loading signed-in accounts…</li></ul>
-</details>
-<p class="muted" style="margin:10px 0 0">Open this dropdown to see the Kick usernames that are currently signed in.</p>
-</section>
+
 
 <section class="panel"><h2 style="margin-top:0">Privileged access</h2><p class="muted">Only Jessica and Corey have full organizer controls. Other Kick accounts can browse the public pages and enter Guess the Balance, but cannot control Bonus Hunt, Cozies, Tournament, Giveaway, or Name Wheels.</p><div class="tablewrap"><table style="min-width:420px"><thead><tr><th>Kick account</th><th>Role</th><th>Action</th></tr></thead><tbody id="staff"><tr><td colspan="3" class="empty">Loading moderator list…</td></tr></tbody></table></div></section>
 
