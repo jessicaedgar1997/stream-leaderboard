@@ -636,7 +636,7 @@ function restoreSavedBracket(data){
  const savedCapacity=Number($("playerCount").value)||Number(data.count)||Number(liveState?.max_players)||4;
  playerTotal=(data.rounds?.[0]||[]).flatMap(match=>[match.a,match.b]).filter(Boolean).length;
  if(Array.isArray(data.rounds)&&data.rounds.length){
-  rounds=data.rounds.map(round=>round.map(match=>{const normalize=value=>{if(!value)return null;if(typeof value==="string")return {username:value,game:""};const rawName=value.username??value.name??value.display_name??"";const username=typeof rawName==="string"?rawName:(rawName&&typeof rawName==="object"?(rawName.username||rawName.name||rawName.display_name||rawName.slug||""):"");return {...value,username:String(username),game:String(value.game||"")};};const a=normalize(match.a),b=normalize(match.b),w=normalize(match.winner);const winner=w?(a&&a.username===w.username&&a.game===w.game?a:b&&b.username===w.username&&b.game===w.game?b:w):null;return {a,b,winner,payout:match.payout==null?"":String(match.payout),aPayout:match.aPayout==null?"":String(match.aPayout),bPayout:match.bPayout==null?"":String(match.bPayout),directAdvance:!!match.directAdvance};}));
+  rounds=data.rounds.map(round=>round.map(match=>{const normalize=value=>{if(!value)return null;if(typeof value==="string")return {username:value,game:""};const rawName=value.username??value.name??value.display_name??"";const username=typeof rawName==="string"?rawName:(rawName&&typeof rawName==="object"?(rawName.username||rawName.name||rawName.display_name||rawName.slug||""):"");return {...value,username:String(username),game:String(value.game||"")};};const a=normalize(match.a),b=normalize(match.b),w=normalize(match.winner);const winner=w?(a&&a.username===w.username&&a.game===w.game?a:b&&b.username===w.username&&b.game===w.game?b:w):null;return {a,b,winner,payout:match.payout==null?"":String(match.payout),aPayout:match.aPayout==null?"":String(match.aPayout),bPayout:match.bPayout==null?"":String(match.bPayout),directAdvance:!!match.directAdvance,active:!!match.active};}));
  }else{
   const size=2**Math.ceil(Math.log2(Math.max(2,playerTotal)));
   rounds=Array.from({length:Math.log2(size)},(_,r)=>Array.from({length:size/Math.pow(2,r+1)},()=>({a:null,b:null,winner:null,payout:""})));
@@ -866,7 +866,7 @@ async function startNextTournamentMatch(){
    if(state.matches[key]){$("setupStatus").textContent=roundName(r)+" Match "+(i+1)+" is already in chat. Select its winner and save both payouts before starting the next match.";return;}
    const matchHeading=r===rounds.length-1?"FINAL: ":roundName(r).toUpperCase()+" MATCH "+(i+1)+": ";
     const message="💗 🏆 "+matchHeading+playerLabel(match.a)+" VS "+playerLabel(match.b)+"! 💙";
-   if(await sendTournamentChatMessage(message)){state.matches[key]=true;saveTournamentChatState();$("setupStatus").textContent="Sent to Kick chat: "+playerLabel(match.a)+" vs "+playerLabel(match.b)+"! Finish this match and save both payouts, then press START NEXT MATCH.";}
+   if(await sendTournamentChatMessage(message)){state.matches[key]=true;saveTournamentChatState();rounds.forEach(list=>list.forEach(item=>{item.active=false;}));match.active=true;const synced=await saveBracketOnline();$("setupStatus").textContent="Sent to Kick chat: "+playerLabel(match.a)+" vs "+playerLabel(match.b)+"! "+(synced?"The OBS widget is now showing this match. ":"Chat was sent, but the OBS match could not be synced online. ")+"Finish this match and save both payouts, then press START NEXT MATCH.";}
    return;
   }
  }
