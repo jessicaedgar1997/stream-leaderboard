@@ -31,7 +31,7 @@ button:disabled{opacity:.55;cursor:default}
  <div class="match-versus" id="currentMatch">
   <div class="empty-state" style="grid-column:1/-1">Build a tournament bracket on your main tournament page to show the next match here.</div>
  </div>
- <div class="actions"><button id="nextMatch" type="button" disabled>▶ START NEW MATCH</button></div>
+ 
 </div>
 <script>
 const ENDPOINT="https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/tournament-join?action=snapshot";
@@ -49,12 +49,12 @@ function collectMatches(rounds){
  return matches;
 }
 function renderCurrent(){
- const card=document.getElementById("currentMatch"),button=document.getElementById("nextMatch");
+ const card=document.getElementById("currentMatch");
  if(!latestMatches.length){
   card.innerHTML='<div class="empty-state" style="grid-column:1/-1">No match is ready yet. Add players and build your tournament bracket.</div>';
  document.querySelectorAll(".match-number").forEach(x=>x.remove());
   document.getElementById("matchLabel").textContent="WAITING FOR MATCH";
-  button.disabled=true;return;
+  return;
  }
  document.querySelectorAll(".match-number").forEach(x=>x.remove());
  let chosen=latestMatches.find(x=>x.key===currentMatchKey);
@@ -63,10 +63,7 @@ function renderCurrent(){
  document.getElementById("matchLabel").textContent="🏆 CURRENT MATCH";
  card.innerHTML='<div class="match-side"><div class="player-label">PLAYER 1</div><div class="player-name">'+esc(playerName(a))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(a))||"GAME NOT SET")+'</span></div><div class="payout-line">Payout: <span class="player-payout">'+esc(payoutText(chosen.m.aPayout))+'</span></div></div><div class="versus">VS</div><div class="match-side"><div class="player-label">PLAYER 2</div><div class="player-name">'+esc(playerName(b))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(b))||"GAME NOT SET")+'</span></div><div class="payout-line">Payout: <span class="player-payout">'+esc(payoutText(chosen.m.bPayout))+'</span></div></div>';
  card.insertAdjacentHTML("afterend",'<div class="match-number">MATCH '+(chosen.i+1)+'</div>');
- const next=latestMatches.findIndex(x=>x.key===currentMatchKey);
- const hasNext=latestMatches.slice(next+1).some(x=>!x.m.winner)||latestMatches.slice(next+1).length>0;
- button.disabled=!hasNext;
- button.textContent=hasNext?"▶ START NEW MATCH":"🏆 TOURNAMENT COMPLETE";
+
 }
 function draw(data){
  const bracket=data?.bracket;
@@ -83,18 +80,17 @@ function draw(data){
   tournamentSignature=signature;
   if(!latestMatches.some(x=>x.key===currentMatchKey))currentMatchKey="";
  }
- if(!latestMatches.some(x=>x.key===currentMatchKey)){
+ // The organizer page saves the active match with the shared bracket. Always follow it.
+ const active=latestMatches.find(x=>x.m.active);
+ if(active){currentMatchKey=active.key;}
+ else if(!latestMatches.some(x=>x.key===currentMatchKey)){
   const next=latestMatches.find(x=>!x.m.winner);
   currentMatchKey=next?.key||latestMatches[0]?.key||"";
  }
  document.getElementById("status").textContent="LIVE • UPDATED";
  renderCurrent();
 }
-document.getElementById("nextMatch").addEventListener("click",()=>{
- const index=latestMatches.findIndex(x=>x.key===currentMatchKey);
- const next=latestMatches.slice(index+1).find(x=>!x.m.winner)||latestMatches.slice(index+1)[0];
- if(next){currentMatchKey=next.key;renderCurrent();}
-});
+
 async function refresh(){try{const r=await fetch(ENDPOINT,{cache:"no-store"});if(!r.ok)throw new Error("Could not load bracket");const data=await r.json();draw(data);}catch(e){document.getElementById("status").textContent="RECONNECTING";}}
 refresh();setInterval(refresh,1000);
 </script>
