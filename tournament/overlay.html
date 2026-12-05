@@ -77,10 +77,9 @@ function draw(data){
   tournamentSignature=signature;
   if(!latestMatches.some(x=>x.key===currentMatchKey))currentMatchKey="";
  }
- if(!latestMatches.some(x=>x.key===currentMatchKey)||latestMatches.find(x=>x.key===currentMatchKey)?.m.winner){
+ if(!latestMatches.some(x=>x.key===currentMatchKey)){
   const next=latestMatches.find(x=>!x.m.winner);
-  if(next)currentMatchKey=next.key;
-  else if(!latestMatches.some(x=>x.key===currentMatchKey))currentMatchKey=latestMatches[0]?.key||"";
+  currentMatchKey=next?.key||latestMatches[0]?.key||"";
  }
  document.getElementById("status").textContent="LIVE • UPDATED";
  renderCurrent();
