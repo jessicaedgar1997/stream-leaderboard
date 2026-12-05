@@ -15,7 +15,7 @@ body{padding:8px}.shell{width:100%;padding:clamp(12px,2vw,20px);border:1px solid
 .match-side:first-child{border-color:#ff39b9aa}.match-side:last-child{border-color:#35d5ffaa}
 .player-label{font-size:clamp(10px,1.2vw,14px);font-weight:950;letter-spacing:.12em;color:#bac8e8;margin-bottom:9px}
 .player-name{font-size:clamp(18px,3vw,32px);font-weight:1000;overflow-wrap:anywhere;line-height:1.2}
-.game-line{font-size:clamp(12px,1.5vw,16px);color:#bac8e8;font-weight:750;margin-top:12px}.player-game{color:var(--blue);font-weight:900;overflow-wrap:anywhere}
+.game-line{font-size:clamp(12px,1.5vw,16px);color:#bac8e8;font-weight:750;margin-top:12px}.player-game{color:var(--blue);font-weight:900;overflow-wrap:anywhere}.payout-line{font-size:clamp(12px,1.5vw,16px);color:#bac8e8;font-weight:800;margin-top:8px}.player-payout{color:#fff;background:linear-gradient(90deg,#ff39b9,#35d5ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:1000}
 .versus{font-size:clamp(20px,3vw,34px);font-weight:1000;color:var(--pink);text-shadow:0 0 14px #ff39b955;text-align:center;line-height:1}
 .match-number{text-align:center;font-size:clamp(15px,2vw,22px);font-weight:1000;letter-spacing:.1em;color:var(--blue);margin-top:14px}
 .actions{display:flex;justify-content:center;margin-top:16px}
@@ -41,6 +41,7 @@ let currentMatchKey="";
 let tournamentSignature="";
 function playerName(player){if(!player)return"";if(typeof player==="string")return player;const n=player.username??player.name??player.display_name??player.slug??"";return typeof n==="string"?n:"";}
 function playerGame(player){return player&&typeof player==="object"?String(player.game??player.game_name??"").trim():"";}
+function payoutText(value){if(value===null||value===undefined||String(value).trim()==="")return "Not saved";const amount=Number(value);return Number.isFinite(amount)?"$"+amount.toFixed(2):String(value); }
 function matchKey(r,i){return r+":"+i;}
 function collectMatches(rounds){
  const matches=[];
@@ -60,7 +61,7 @@ function renderCurrent(){
  if(!chosen){chosen=latestMatches.find(x=>!x.m.winner)||latestMatches[0];currentMatchKey=chosen.key;}
  const a=chosen.m.a,b=chosen.m.b;
  document.getElementById("matchLabel").textContent="🏆 CURRENT MATCH";
- card.innerHTML='<div class="match-side"><div class="player-label">PLAYER 1</div><div class="player-name">'+esc(playerName(a))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(a))||"GAME NOT SET")+'</span></div></div><div class="versus">VS</div><div class="match-side"><div class="player-label">PLAYER 2</div><div class="player-name">'+esc(playerName(b))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(b))||"GAME NOT SET")+'</span></div></div>';
+ card.innerHTML='<div class="match-side"><div class="player-label">PLAYER 1</div><div class="player-name">'+esc(playerName(a))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(a))||"GAME NOT SET")+'</span></div><div class="payout-line">Payout: <span class="player-payout">'+esc(payoutText(chosen.m.aPayout))+'</span></div></div><div class="versus">VS</div><div class="match-side"><div class="player-label">PLAYER 2</div><div class="player-name">'+esc(playerName(b))+'</div><div class="game-line">Game: <span class="player-game">'+(esc(playerGame(b))||"GAME NOT SET")+'</span></div><div class="payout-line">Payout: <span class="player-payout">'+esc(payoutText(chosen.m.bPayout))+'</span></div></div>';
  card.insertAdjacentHTML("afterend",'<div class="match-number">MATCH '+(chosen.i+1)+'</div>');
  const next=latestMatches.findIndex(x=>x.key===currentMatchKey);
  const hasNext=latestMatches.slice(next+1).some(x=>!x.m.winner)||latestMatches.slice(next+1).length>0;
