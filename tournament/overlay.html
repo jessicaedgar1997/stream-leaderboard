@@ -33,7 +33,12 @@ button:disabled{opacity:.55;cursor:default}
  </div>
  
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://xbogfbyysrjttyfvzluh.supabase.co";
+const SUPABASE_KEY="sb_publishable_rU0twvbtzrYlKqqbuNPD6g_B38iNXt5";
+const realtimeClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const liveChannel=realtimeClient.channel("slotbuddy-tournament-live").on("broadcast",{event:"match_changed"},()=>{refresh();}).subscribe();
 const ENDPOINT="https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/tournament-join?action=snapshot";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let latestMatches=[];
@@ -92,7 +97,7 @@ function draw(data){
 }
 
 async function refresh(){try{const r=await fetch(ENDPOINT,{cache:"no-store"});if(!r.ok)throw new Error("Could not load bracket");const data=await r.json();draw(data);}catch(e){document.getElementById("status").textContent="RECONNECTING";}}
-refresh();setInterval(refresh,1000);
+refresh();setInterval(refresh,15000);
 </script>
 </body>
 </html>
