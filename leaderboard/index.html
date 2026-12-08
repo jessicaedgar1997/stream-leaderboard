@@ -90,10 +90,10 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 <div class="panel" style="padding:14px;margin:12px 0;background:#10162b">
 <h3 style="margin:0 0 10px;color:var(--pink)">⏳ Change leaderboard timer</h3>
 <label for="countdownStartInput" class="foot" style="display:block;text-align:left">Countdown start date &amp; time</label>
-<input id="countdownStartInput" type="datetime-local" style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px">
+<input id="countdownStartInput" type="datetime-local" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
 <label for="countdownEndInput" class="foot" style="display:block;text-align:left">Countdown end date &amp; time</label>
-<input id="countdownEndInput" type="datetime-local" style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px">
-<div class="actions"><button type="button" id="saveCountdown" class="pink">Save timer</button></div>
+<input id="countdownEndInput" type="datetime-local" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
+<div class="actions"><button type="button" id="editCountdown" class="ghost">Edit dates</button><button type="button" id="saveCountdown" class="pink" disabled>Save dates</button></div>
 <p class="foot" style="text-align:left;margin-bottom:0">Changes update the public leaderboard timer for everyone.</p>
 </div>
 <div id="editRows"></div>
@@ -217,7 +217,20 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
  msg.textContent=error?"Could not send sign-in email: "+error.message:"Sign-in link sent. Check your email and click the link on this device.";
 });
+const countdownStartInput=document.getElementById("countdownStartInput");
+const countdownEndInput=document.getElementById("countdownEndInput");
+const editCountdownButton=document.getElementById("editCountdown");
+const saveCountdownButton=document.getElementById("saveCountdown");
+editCountdownButton.addEventListener("click",()=>{
+ countdownStartInput.disabled=false;
+ countdownEndInput.disabled=false;
+ editCountdownButton.disabled=true;
+ saveCountdownButton.disabled=false;
+ document.getElementById("editorMessage").textContent="Date editing is enabled. Change the start and end dates, then select Save dates.";
+ countdownStartInput.focus();
+});
 document.getElementById("saveCountdown").addEventListener("click",async()=>{
+ if(countdownStartInput.disabled||countdownEndInput.disabled)return;
  const startValue=document.getElementById("countdownStartInput").value;
  const endValue=document.getElementById("countdownEndInput").value;
  const msg=document.getElementById("editorMessage");
@@ -229,7 +242,11 @@ document.getElementById("saveCountdown").addEventListener("click",async()=>{
  if(error){msg.textContent="Timer save failed: "+error.message;return;}
  activeCountdownSettings={start:new Date(data.start_at),end:new Date(data.end_at)};
  updateCountdown();
- msg.textContent="Countdown saved! Everyone will see the new timer when they refresh the leaderboard.";
+ countdownStartInput.disabled=true;
+ countdownEndInput.disabled=true;
+ editCountdownButton.disabled=false;
+ saveCountdownButton.disabled=true;
+ msg.textContent="Countdown dates saved! Everyone will see the updated timer.";
 });
 document.getElementById("editRows").addEventListener("click",async e=>{
  const row=e.target.closest(".editrow"); if(!row)return;
