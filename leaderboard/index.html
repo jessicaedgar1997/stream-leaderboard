@@ -89,10 +89,10 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 <p id="adminStatus" class="foot">Organizer signed in.</p>
 <div class="panel" style="padding:14px;margin:12px 0;background:#10162b">
 <h3 style="margin:0 0 10px;color:var(--pink)">⏳ Change leaderboard timer</h3>
-<label for="countdownStartInput" class="foot" style="display:block;text-align:left">Countdown start date &amp; time</label>
-<input id="countdownStartInput" type="datetime-local" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
-<label for="countdownEndInput" class="foot" style="display:block;text-align:left">Countdown end date &amp; time</label>
-<input id="countdownEndInput" type="datetime-local" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
+<label for="countdownStartInput" class="foot" style="display:block;text-align:left">Countdown start date</label>
+<input id="countdownStartInput" type="date" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
+<label for="countdownEndInput" class="foot" style="display:block;text-align:left">Countdown end date</label>
+<input id="countdownEndInput" type="date" disabled style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px;color-scheme:dark">
 <div class="actions"><button type="button" id="editCountdown" class="ghost">Edit dates</button><button type="button" id="saveCountdown" class="pink" disabled>Save dates</button></div>
 <p class="foot" style="text-align:left;margin-bottom:0">Changes update the public leaderboard timer for everyone.</p>
 </div>
@@ -137,18 +137,19 @@ function getCurrentEvent(){
  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + eventLengthDays, 0, 0, 0);
  return {start, end};
 }
-function toLocalDateTimeValue(value){
+function toLocalDateValue(value){
  const d = new Date(value);
  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
- return local.toISOString().slice(0,16);
+ return local.toISOString().slice(0,10);
 }
 async function loadCountdownSettings(){
  const {data,error}=await client.from("leaderboard_countdown_settings").select("start_at,end_at").eq("id",true).maybeSingle();
  if(!error && data){
   activeCountdownSettings={start:new Date(data.start_at),end:new Date(data.end_at)};
   if(document.getElementById("countdownStartInput")){
-   document.getElementById("countdownStartInput").value=toLocalDateTimeValue(data.start_at);
-   document.getElementById("countdownEndInput").value=toLocalDateTimeValue(data.end_at);
+   document.getElementById("countdownStartInput").value=toLocalDateValue(data.start_at);
+   const inclusiveEndDate=new Date(new Date(data.end_at).getTime()-86400000);
+   document.getElementById("countdownEndInput").value=toLocalDateValue(inclusiveEndDate);
   }
  }
  updateCountdown();
@@ -233,9 +234,12 @@ document.getElementById("saveCountdown").addEventListener("click",async()=>{
  const startValue=document.getElementById("countdownStartInput").value;
  const endValue=document.getElementById("countdownEndInput").value;
  const msg=document.getElementById("editorMessage");
- const start=new Date(startValue), end=new Date(endValue);
+ const [startYear,startMonth,startDay]=startValue.split("-").map(Number);
+ const [endYear,endMonth,endDay]=endValue.split("-").map(Number);
+ const start=new Date(startYear,startMonth-1,startDay,0,0,0,0);
+ const end=new Date(endYear,endMonth-1,endDay+1,0,0,0,0);
  if(!startValue||!endValue||!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){
-  msg.textContent="Please choose a valid start and end time. The end must be after the start.";return;
+  msg.textContent="Please choose valid start and end dates. The end date cannot be before the start date.";return;
  }
  const {data,error}=await client.from("leaderboard_countdown_settings").update({start_at:start.toISOString(),end_at:end.toISOString(),updated_at:new Date().toISOString()}).eq("id",true).select("start_at,end_at").single();
  if(error){msg.textContent="Timer save failed: "+error.message;return;}
