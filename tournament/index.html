@@ -912,6 +912,21 @@ function chooseWinner(r,i,side){
    $("matchPayoutStatus").textContent="This game is not complete yet. Enter and save both payouts first.";
    return;
   }
+  const buyA=Number(match.a.buy),buyB=Number(match.b.buy);
+  const buysValid=String(match.a.buy??"").trim()!==""&&String(match.b.buy??"").trim()!==""&&Number.isFinite(buyA)&&Number.isFinite(buyB)&&buyA>0&&buyB>0;
+  if(!buysValid){
+   $("setupStatus").textContent="Enter and save a positive buy-in for BOTH players before advancing a winner.";
+   $("matchPayoutStatus").textContent="Both buy-ins and payouts are required to compare X multipliers.";
+   return;
+  }
+  const xA=Number(payoutA)/buyA,xB=Number(payoutB)/buyB;
+  const chosenX=chosen===match.a?xA:xB,otherX=chosen===match.a?xB:xA;
+  if(chosenX<otherX){
+   $("setupStatus").textContent="That player has the lower X-to-buy multiplier. The higher multiplier must advance.";
+   $("matchPayoutStatus").textContent="The higher X-to-buy multiplier wins this match.";
+   return;
+  }
+  match.payout=Number(chosen===match.a?payoutA:payoutB).toFixed(2);
  }
  match.winner=chosen;
  for(let later=r+1;later<rounds.length;later++)rounds[later].forEach(m=>{m.winner=null;m.payout="";});
@@ -942,7 +957,7 @@ function renderTournamentSections(){
  select.innerHTML=matches.map(x=>'<option value="'+x.key+'">'+roundName(x.r)+' · Match '+(x.i+1)+(x.m.winner?' ✓ Complete':' · Up next')+'<\\/option>').join("");
  select.value=selectedMatchKey;
  const chosen=matches.find(x=>x.key===selectedMatchKey)||matches[0],m=chosen.m;
- card.innerHTML='<div class="section-kicker">'+roundName(chosen.r)+' · Match '+(chosen.i+1)+(m.winner?' · COMPLETE':' · IN PROGRESS')+'<\\/div><div class="match-versus"><div class="match-side">'+escapeHtml(playerLabel(m.a))+'<\\/div><div class="versus">VS<\\/div><div class="match-side">'+escapeHtml(playerLabel(m.b))+'<\\/div><\\/div><div class="hint">'+(m.winner?'Winner: <strong>'+escapeHtml(playerLabel(m.winner))+'<\\/strong>':'Enter both slot payouts below. The higher payout advances automatically.')+'<\\/div><div class="hint" style="margin-top:8px">Saved slot payouts: <strong class="paid">'+(m.aPayout!==""?'$'+Number(m.aPayout).toFixed(2):'Not entered')+'</strong> vs <strong class="paid">'+(m.bPayout!==""?'$'+Number(m.bPayout).toFixed(2):'Not entered')+'</strong><\\/div>';
+ card.innerHTML='<div class="section-kicker">'+roundName(chosen.r)+' · Match '+(chosen.i+1)+(m.winner?' · COMPLETE':' · IN PROGRESS')+'<\\/div><div class="match-versus"><div class="match-side">'+escapeHtml(playerLabel(m.a))+'<\\/div><div class="versus">VS<\\/div><div class="match-side">'+escapeHtml(playerLabel(m.b))+'<\\/div><\\/div><div class="hint">'+(m.winner?'Winner: <strong>'+escapeHtml(playerLabel(m.winner))+'<\\/strong>':'Enter both slot payouts below. The higher X-to-buy multiplier advances automatically.')+'<\\/div><div class="hint" style="margin-top:8px">Saved slot payouts: <strong class="paid">'+(m.aPayout!==""?'$'+Number(m.aPayout).toFixed(2):'Not entered')+'</strong> vs <strong class="paid">'+(m.bPayout!==""?'$'+Number(m.bPayout).toFixed(2):'Not entered')+'</strong><\\/div>';
  const completed=matches.filter(x=>x.m.winner);
  const champ=rounds[rounds.length-1][0]?.winner;
  let html=champ?'<div class="champion"><strong>🏆 TOURNAMENT CHAMPION 🏆<\\/strong>'+escapeHtml(playerLabel(champ))+'<\\/div>':"";
@@ -1007,15 +1022,25 @@ async function saveBracketPlayerPayout(r,i,side,button){
  if(side==="a")match.aPayout=Number(value).toFixed(2);else if(side==="b")match.bPayout=Number(value).toFixed(2);else return;
  const aValue=String(match.aPayout??"").trim(),bValue=String(match.bPayout??"").trim();
  const bothSaved=aValue!==""&&bValue!==""&&[aValue,bValue].every(v=>Number.isFinite(Number(v))&&Number(v)>=0);
+ let bothBuyInsValid=false, aMultiplier=null, bMultiplier=null;
  if(bothSaved){
   const aAmount=Number(aValue),bAmount=Number(bValue);
-  if(aAmount>bAmount)match.winner=match.a;else if(bAmount>aAmount)match.winner=match.b;else match.winner=null;
-  match.payout=Math.max(aAmount,bAmount).toFixed(2);
-  propagate(r);
+  const aBuy=Number(match.a.buy),bBuy=Number(match.b.buy);
+  bothBuyInsValid=String(match.a.buy??"").trim()!==""&&String(match.b.buy??"").trim()!==""&&Number.isFinite(aBuy)&&Number.isFinite(bBuy)&&aBuy>0&&bBuy>0;
+  if(bothBuyInsValid){
+   aMultiplier=aAmount/aBuy;bMultiplier=bAmount/bBuy;
+   if(aMultiplier>bMultiplier)match.winner=match.a;
+   else if(bMultiplier>aMultiplier)match.winner=match.b;
+   else match.winner=null;
+   match.payout=match.winner?(match.winner===match.a?aAmount:bAmount).toFixed(2):"";
+   propagate(r);
+  }else{
+   match.winner=null;match.payout="";
+  }
  }
  renderBracket();queueBracketSave();
- $("setupStatus").textContent=bothSaved?(Number(aValue)===Number(bValue)?"Both payouts saved. They are tied, so choose the winner by clicking their name.":"Both payouts are saved. The higher-paying player advances."):(side==="a"?"Player 1":"Player 2")+" payout saved. Save the other player’s payout to complete the match.";
- if(bothSaved&&match.winner)announceTournamentWinner(r,i);
+ $("setupStatus").textContent=bothSaved?(bothBuyInsValid?(aMultiplier===bMultiplier?"Both payouts and buy-ins are saved. The X multipliers are tied, so choose the winner manually.":"Both payouts are saved. The higher X-to-buy multiplier advances."):"Both payouts are saved. Enter and save a positive buy-in for BOTH players before a winner can advance."):(side==="a"?"Player 1":"Player 2")+" payout saved. Save the other player’s payout to complete the match.";
+ if(bothSaved&&bothBuyInsValid&&match.winner)announceTournamentWinner(r,i);
 }
 // Delegate buy-editor clicks from the stable bracket container so live refreshes
 // cannot remove the click handler when individual match cards are redrawn.
