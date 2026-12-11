@@ -287,14 +287,27 @@ function mergeSavedTournamentEntries(saved){
  if(!Array.isArray(saved)||!saved.length)return 0;
  const current=namesFromInput().filter(p=>!isEntryPlaceholder(p));
  const key=p=>String(p.username||"").trim().toLowerCase()+"|"+String(p.game||"").trim().toLowerCase();
- const seen=new Set(current.map(key));let added=0;
+ const perPerson=Math.max(1,Number(liveState?.max_entries_per_person)||1);
+ const seen=new Set(current.map(key));let changed=0;
  saved.forEach(entry=>{
   const p={username:String(entry.caller_name||entry.username||"").trim(),game:String(entry.game_name||entry.game||"").trim(),buy:entry.buy_amount!=null&&Number(entry.buy_amount)>0?String(entry.buy_amount):"",casino:String(entry.casino||"Rainbet"),bonusType:String(entry.bonus_type||entry.bonusType||"Regular")};
-  if(!p.username||!p.game||seen.has(key(p)))return;
-  current.push(p);seen.add(key(p));added++;
+  if(!p.username||!p.game)return;
+  if(perPerson===1){
+   const existingIndex=current.findIndex(item=>String(item.username||"").trim().toLowerCase()===p.username.toLowerCase());
+   if(existingIndex>=0){
+    const existing=current[existingIndex];
+    if(key(existing)!==key(p)||String(existing.bonusType||"Regular")!==p.bonusType){
+     current[existingIndex]={...existing,...p,buy:existing.buy||p.buy};
+     changed++;
+    }
+    return;
+   }
+  }
+  if(seen.has(key(p)))return;
+  current.push(p);seen.add(key(p));changed++;
  });
- if(added){writeEntryPlayers(current);updateHint();}
- return added;
+ if(changed){writeEntryPlayers(current);updateHint();}
+ return changed;
 }
 async function restoreSavedTournamentEntries(){
  const status=$("setupStatus");status.textContent="Loading saved Tournament entries…";
