@@ -237,7 +237,7 @@ let pendingBuyEditValues = {};
 // Do not refresh/rebuild tournament controls while an organizer is entering an amount.
 function isEditingTournamentAmount(){
  const el=document.activeElement;
- return !!(el&&el.matches&&el.matches('input[type="number"]')&&el.closest&&el.closest("main"));
+ return !!(el&&el.matches&&el.matches('input[data-player-buy],input[data-buy-entry],input[data-bracket-payout],input[data-tournament-amount]'));
 }
 async function applyStaffView(){
  const session=localStorage.getItem("slotbuddy_kick_session")||"";
@@ -679,7 +679,7 @@ function renderEntryPlayers(){
  const entryKey=p=>String(p?.username||p?.name||"").trim().toLowerCase()+"|"+String(p?.game||"").trim().toLowerCase();
  const currentBracketPlayers=()=>((rounds[0]||[]).flatMap(match=>[match.a,match.b]).filter(Boolean));
  const isInCurrentBracket=p=>currentBracketPlayers().some(candidate=>entryKey(candidate)===entryKey(p));
- list.innerHTML=players.length?players.map((p,i)=>{const placeholder=isEntryPlaceholder(p),inBracket=isInCurrentBracket(p);const meta=placeholder?"Waiting for player details":(escapeHtml(p.game||"Game not set")+' · '+escapeHtml(p.casino||"Rainbet")+' · '+escapeHtml(p.bonusType||"Regular"));const buyControl=placeholder?"":'<label class="entry-buy-edit">Buy-in (C$) <input type="number" min="0" step="0.01" value="'+(p.buy!==""&&p.buy!=null&&Number.isFinite(Number(p.buy))&&Number(p.buy)>0?Number(p.buy).toFixed(2):'')+'" data-buy-entry="'+i+'" aria-label="Buy-in for '+escapeHtml(p.username)+'" style="width:105px;padding:6px;border-radius:8px;border:1px solid #526080;background:#10182a;color:white"></label>';const addButton=placeholder?"":(inBracket?'<button class="entry-duplicate" type="button" disabled>✓ ADDED</button>':'<button class="entry-duplicate" type="button" data-add-bracket-entry="'+i+'">＋ ADD TO BRACKET</button>');return '<div class="entry-player"><div><strong>'+escapeHtml(p.username)+'</strong><div class="entry-meta">'+meta+'</div>'+buyControl+'</div><div class="entry-actions">'+addButton+'<button class="entry-remove" type="button" data-remove-entry="'+i+'">REMOVE</button></div></div>';}).join(""):'<span class="hint">No player spots yet.</span>';
+ list.innerHTML=players.length?players.map((p,i)=>{const placeholder=isEntryPlaceholder(p),inBracket=isInCurrentBracket(p);const meta=placeholder?"Waiting for player details":(escapeHtml(p.game||"Game not set")+' · '+escapeHtml(p.casino||"Rainbet")+' · '+escapeHtml(p.bonusType||"Regular"));const buyControl=placeholder?"":'<label class="entry-buy-edit">Buy-in (C$) <input type="text" inputmode="decimal" autocomplete="off" value="'+(p.buy!==""&&p.buy!=null&&Number.isFinite(Number(p.buy))&&Number(p.buy)>0?Number(p.buy).toFixed(2):'')+'" data-buy-entry="'+i+'" aria-label="Buy-in for '+escapeHtml(p.username)+'" style="width:105px;padding:6px;border-radius:8px;border:1px solid #526080;background:#10182a;color:white"></label>';const addButton=placeholder?"":(inBracket?'<button class="entry-duplicate" type="button" disabled>✓ ADDED</button>':'<button class="entry-duplicate" type="button" data-add-bracket-entry="'+i+'">＋ ADD TO BRACKET</button>');return '<div class="entry-player"><div><strong>'+escapeHtml(p.username)+'</strong><div class="entry-meta">'+meta+'</div>'+buyControl+'</div><div class="entry-actions">'+addButton+'<button class="entry-remove" type="button" data-remove-entry="'+i+'">REMOVE</button></div></div>';}).join(""):'<span class="hint">No player spots yet.</span>';
  list.querySelectorAll("[data-add-bracket-entry]").forEach(btn=>btn.onclick=async()=>{
    const index=Number(btn.dataset.addBracketEntry);btn.disabled=true;
    const result=await addEntryToBracket(index);$("setupStatus").textContent=result.message;
@@ -1014,7 +1014,7 @@ function playerButton(player,r,i,side,winner,payout){
  const details='<div class="bracket-player-details"><div class="bracket-buy-row"><div class="bracket-buy-line">'+buyLabel+'</div></div>'+individualPayoutInput+(editButton?'<div class="bracket-edit-line">'+editButton+'</div>':"")+'</div>';
  if(!canEditBuyIn)return '<div class="bracket-player-wrap">'+playerMarkup+details+individualPayoutSave+'</div>';
  const buyInput=""; // Always open the edit field blank, even when a buy-in is already saved.
- const editor='<div class="bracket-player-editor" data-player-editor="'+side+'" data-round="'+r+'" data-match="'+i+'" hidden><label>Buy-in amount ($)<input type="number" min="0" step="0.01" placeholder="" value="'+buyInput+'" data-player-buy></label><button type="button" class="pink" data-save-player-edit="'+side+'" data-round="'+r+'" data-match="'+i+'">SAVE</button></div>';
+ const editor='<div class="bracket-player-editor" data-player-editor="'+side+'" data-round="'+r+'" data-match="'+i+'" hidden><label>Buy-in amount ($)<input type="text" inputmode="decimal" autocomplete="off" placeholder="" value="'+buyInput+'" data-player-buy></label><button type="button" class="pink" data-save-player-edit="'+side+'" data-round="'+r+'" data-match="'+i+'">SAVE</button></div>';
  return '<div class="bracket-player-wrap">'+playerMarkup+details+individualPayoutSave+editor+'</div>';
 }
 async function saveBracketPlayerPayout(r,i,side,button){
