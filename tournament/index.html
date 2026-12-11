@@ -345,6 +345,8 @@ async function clearSavedTournamentEntries(skipConfirm=false,statusTarget=null){
 $("clearSavedEntries")?.addEventListener("click",clearSavedTournamentEntries);
 function safeText(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function refreshLivePlayers(syncEntries=false,syncBracket=false){
+ // Never let a live refresh interrupt an organizer while they are typing a buy-in.
+ if(isEditingTournamentAmount())return;
  const requestVersion=tournamentSnapshotVersion;
  if(syncEntries)hasLoadedTournamentEntries=false;
  if(syncBracket)hasLoadedSavedBracket=false;
@@ -359,6 +361,9 @@ async function refreshLivePlayers(syncEntries=false,syncBracket=false){
   if(snapshot.error)throw new Error(snapshot.error);
   const queueSnapshot=queueSnapshotRaw||{calls:[],active_queue:null};
   if(requestVersion!==tournamentSnapshotVersion)return;
+  // A refresh may have started before the organizer clicked into the amount field.
+  // Check again after the network request so its response cannot redraw the active editor.
+  if(isEditingTournamentAmount())return;
   // A new server-side blank tournament reset must remove stale browser drafts/caches once per reset.
   const resetStamp=String(snapshot.bracket_updated_at||"");
   const isFreshTournamentReset=!!resetStamp&&snapshot.bracket&&snapshot.bracket.name===""&&Number(snapshot.bracket.count)===4&&Number(snapshot.bracket.player_count)===0&&localStorage.getItem("slotbuddyTournamentResetSeenAt")!==resetStamp;
