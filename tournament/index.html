@@ -587,6 +587,10 @@ async function setTournamentCalls(enabled,button){
   const message=await response.text();if(!response.ok)throw new Error(message||"Couldn't update tournament calls.");
   liveState={...liveState,slot_calls_enabled:enabled};updateTournamentCallsToggle();
   $("setupStatus").textContent=message;
+  if(enabled){
+   const sent=await sendTournamentChatMessage("📣 Slot calls are now ON! Please end your game name with SUPER or REG when calling: !slot Game Name SUPER or !slot Game Name REG.");
+   if(sent)$("setupStatus").textContent="Tournament calls are ON. Chat announcement sent.";
+  }
  }catch(error){$("setupStatus").textContent=error.message;button.disabled=false;}
 }
 $("tournamentCallsToggle").onclick=()=>setTournamentCalls(liveState?.slot_calls_enabled===false,$("tournamentCallsToggle"));
