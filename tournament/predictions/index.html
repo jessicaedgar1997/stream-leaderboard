@@ -46,7 +46,7 @@ button{border:0;border-radius:11px;padding:10px 13px;font-weight:900;cursor:poin
 <body><header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="https://jessicaedgar1997.github.io/stream-leaderboard/">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><nav class="sgh-links" aria-label="Main site navigation"><a href="https://jessicaedgar1997.github.io/stream-leaderboard/">Home</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/leaderboard/">Leaderboard</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/cozies/">Cozies</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/giveaway.html">Keyword Giveaway</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/name-wheel.html">Wheel of Names</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/">Tournament</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/predictions/">Bracket Guesses</a><a id="globalDashboardLink" href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/dashboard.html" hidden>Dashboard</a></nav><button class="sgh-status" id="globalKickStatus" type="button">SIGN IN WITH KICK</button></div></header>
 <nav class="hub-nav"><a class="hub-brand" href="../../">👑 <span>JESSICAEDGAR1997</span></a><div class="hub-links"><a href="../../">Home</a><a href="../">Tournament</a><a href="../../leaderboard/">Leaderboard</a></div><a href="./">Bracket Guesses</a></nav>
 <main class="wrap">
-<header class="hero"><div class="eyebrow">👑 THE CHAOS QUEEN PRESENTS 👑</div><h1>BRACKET <span>PREDICTIONS!</span></h1><p>Pick every winner. Earn 1 point for every game you get right. 💗💙</p></header>
+<header class="hero"><div class="eyebrow">👑 THE CHAOS QUEEN PRESENTS 👑</div><h1>BRACKET <span>PREDICTIONS!</span></h1><p>Pick every winner. Earn bigger points as the tournament gets closer to the champion! 💗💙</p></header>
 <section class="panel">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">🎯 YOUR PREDICTIONS</h2><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button id="clearAllGuesses" type="button" hidden style="background:linear-gradient(100deg,#ff6b91,#ffb0c8)">🗑️ CLEAR ALL GUESSES</button><span id="lockStatus" class="pill open">PICKS OPEN</span></div></div>
 <p id="accountStatus" class="muted">Checking your saved Kick sign-in…</p>
@@ -56,7 +56,7 @@ button{border:0;border-radius:11px;padding:10px 13px;font-weight:900;cursor:poin
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button id="submitPicks" disabled>💾 SAVE MY BRACKET</button><span id="pickProgress" class="muted"></span></div>
 <p id="message" class="status" role="status"></p>
 </section>
-<section class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0">🏆 PREDICTION LEADERBOARD</h2></div><p class="muted">1 point for every correct winner. Scores update automatically as tournament results are saved.</p><div id="leaderboard"><div class="empty">Loading prediction scores…</div></div></section>
+<section class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0">🏆 PREDICTION LEADERBOARD</h2></div><p class="muted">Round 1: 1 point · Quarter Finals: 2 points · Semi Finals: 4 points · Grand Final champion: 8 points. Scores update automatically as results are saved.</p><div id="leaderboard"><div class="empty">Loading prediction scores…</div></div></section>
 </main>
 <script>
 const API="https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/tournament-predictions";
@@ -78,7 +78,7 @@ function renderBracket(){
  root.innerHTML="";
  rounds.forEach((round,r)=>{
   const section=document.createElement("section");section.className="round";
-  const heading=document.createElement("h3");heading.textContent=["Round 1","Round 2","Round 3","Final"][r]||("Round "+(r+1));section.appendChild(heading);
+  const heading=document.createElement("h3");heading.textContent=roundLabel(r);section.appendChild(heading);
   round.forEach((match,m)=>{
    const [a,b]=participants(r,m),key=matchKey(r,m),box=document.createElement("div");box.className="match";
    const title=document.createElement("div");title.className="match-title";title.textContent="Match "+(m+1);box.appendChild(title);
@@ -101,13 +101,28 @@ function renderBracket(){
  const progress=allPickCount();$("pickProgress").textContent=progress.done+" / "+progress.total+" matchups picked";
  $("submitPicks").disabled=!viewer||locked||!enabled||loading||progress.total===0||progress.done!==progress.total;
 }
+function roundLabel(r){
+ const distance=rounds.length-1-r;
+ if(distance===0)return "Grand Final";
+ if(distance===1)return "Semi Finals";
+ if(distance===2)return "Quarter Finals";
+ const count=rounds[r]?.length||0;
+ return count>0?"Round of "+(count*2):"Round "+(r+1);
+}
 function renderLeaderboard(rows){
  const root=$("leaderboard");
  if(!rows?.length){root.innerHTML='<div class="empty">No predictions submitted yet. Be the first to make your picks!</div>';return;}
  const table=document.createElement("table");table.className="leaderboard";
- table.innerHTML="<thead><tr><th>#</th><th>Kick viewer</th><th>Points</th><th>Correct</th></tr></thead>";
+ const head=document.createElement("thead"),headRow=document.createElement("tr");
+ ["#","Kick viewer","Total points",...rounds.map((_,r)=>roundLabel(r)),"Correct"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);});
+ head.appendChild(headRow);table.appendChild(head);
  const body=document.createElement("tbody");
- rows.forEach((row,i)=>{const tr=document.createElement("tr");tr.innerHTML='<td class="rank">'+(i+1)+'</td><td></td><td class="score">'+Number(row.points||0)+'</td><td>'+(Number(row.correct||0))+' / '+Number(row.decided||0)+'</td>';tr.children[1].textContent=row.username||"Viewer";body.appendChild(tr);});
+ rows.forEach((row,i)=>{
+  const tr=document.createElement("tr");
+  const cells=[String(i+1),row.username||"Viewer",String(Number(row.points||0)),...(rounds.map((_,r)=>String(Number(row.points_by_round?.[r]||0)))),Number(row.correct||0)+" / "+Number(row.decided||0)];
+  cells.forEach((value,index)=>{const td=document.createElement("td");td.textContent=value;if(index===0)td.className="rank";if(index===2)td.className="score";tr.appendChild(td);});
+  body.appendChild(tr);
+ });
  table.appendChild(body);root.replaceChildren(table);
 }
 async function load(){
