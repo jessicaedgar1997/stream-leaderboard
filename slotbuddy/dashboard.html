@@ -82,9 +82,10 @@ async function load(){
   const data=await call("dashboard-list"),users=data.users||[],staff=data.staff||[];const privateTools=document.getElementById("privateToolsPanel");if(privateTools)privateTools.hidden=false;
   $("total").textContent=users.length;$("active").textContent=users.filter(u=>u.is_signed_in).length;$("visits").textContent=users.reduce((sum,u)=>sum+Number(u.sign_in_count||0),0);
   
-  const signedInUsers=users.filter(u=>u.is_signed_in);
+  const signedInUsers=users.filter(u=>u.is_signed_in)
+   .sort((a,b)=>String(a.username||"").replace(/^@/,"").localeCompare(String(b.username||"").replace(/^@/,""),undefined,{sensitivity:"base"}));
   $("signedInCount").textContent=signedInUsers.length+" signed in";
-  $("signedInNames").innerHTML=signedInUsers.length?signedInUsers.map(u=>'<li>🟢 @'+safe(u.username)+'</li>').join(""):'<li class="empty">Nobody is currently signed in.</li>';
+  $("signedInNames").innerHTML=signedInUsers.length?signedInUsers.map(u=>'<li>🟢 @'+safe(String(u.username||"").replace(/^@/,""))+'</li>').join(""):'<li class="empty">Nobody is currently signed in.</li>';
   $("staff").innerHTML=staff.length?staff.map(x=>'<tr><td>@'+safe(x.username)+'</td><td>'+safe(x.role)+'</td><td>'+(x.role==="owner"?'Protected owner access':'<button class="btn" type="button" data-remove-mod="'+safe(x.kick_user_id)+'">Remove access</button>')+'</td></tr>').join(""):'<tr><td colspan="3" class="empty">No moderators assigned.</td></tr>';
   $("updated").textContent="Last refreshed "+new Date().toLocaleTimeString();$("status").textContent="";
  }catch(error){const privateTools=document.getElementById("privateToolsPanel");if(privateTools)privateTools.hidden=true;$("status").textContent=error.message;$("users").innerHTML='<tr><td colspan="6" class="empty">Organizer access is required to view this page.</td></tr>';}
@@ -94,6 +95,8 @@ $("refresh").addEventListener("click",load);
 
 $("staff").addEventListener("click",async event=>{const button=event.target.closest("[data-remove-mod]");if(!button)return;button.disabled=true;try{await call("dashboard-remove-moderator",{kick_user_id:button.dataset.removeMod});await load();}catch(error){$("status").textContent=error.message;button.disabled=false;}});
 load();
+// Keep the organizer list current while this dashboard is open.
+setInterval(()=>{if(!document.hidden)load();},15000);
 </script>
 <script>
 (()=>{const paint=()=>{document.querySelectorAll('button,.btn,input[type="button"],input[type="submit"]').forEach(b=>{const t=(b.textContent||b.value||"").trim().toUpperCase();b.classList.remove("is-on","is-off");if(/\bON\s*$/.test(t)||b.id==="openEntries"||b.id==="openRound")b.classList.add("is-on");else if(/\bOFF\s*$/.test(t)||b.id==="closeEntries"||b.id==="closeRound")b.classList.add("is-off");});};paint();new MutationObserver(paint).observe(document.documentElement,{subtree:true,childList:true,characterData:true});})();
