@@ -79,11 +79,8 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 <section class="panel editor">
 <h2 style="margin:4px 0 12px;color:var(--blue)">Organizer controls</h2>
 <div id="loginBox">
-<p class="foot">Only the authorized organizer email can edit scores. Sign in with a secure email link.</p>
-<form id="loginForm" class="actions">
-<input id="loginEmail" type="email" required autocomplete="email" placeholder="Your organizer email" style="flex:1;min-width:220px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px">
-<button type="submit">Email me a sign-in link</button>
-</form>
+<p class="foot">Only Jessicaedgar1997 can edit this leaderboard. Sign in with your Kick account to unlock organizer controls.</p>
+<div class="actions"><button type="button" id="leaderboardKickSignIn">Sign in with Kick</button></div>
 </div>
 <div id="adminBox" hidden>
 <p id="adminStatus" class="foot">Organizer signed in.</p>
@@ -210,13 +207,36 @@ async function loadLeaderboard(){
  entriesCache=data||[]; render(entriesCache);
  document.getElementById("connection").textContent="💗💙 LIVE — connected to the shared leaderboard";
 }
-document.getElementById("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=document.getElementById("loginEmail").value.trim();
- const msg=document.getElementById("editorMessage");
- const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
- msg.textContent=error?"Could not send sign-in email: "+error.message:"Sign-in link sent. Check your email and click the link on this device.";
+const LEADERBOARD_ADMIN_API = "https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/leaderboard-kick-admin";
+const KICK_SESSION_KEY = "slotbuddy_kick_session";
+async function leaderboardAdminRequest(action, extra = {}) {
+ const sessionKey = localStorage.getItem(KICK_SESSION_KEY);
+ if (!sessionKey) throw new Error("Please sign in with your Kick account first.");
+ const response = await fetch(LEADERBOARD_ADMIN_API, {
+  method:"POST", headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({action,session_key:sessionKey,...extra})
+ });
+ const result = await response.json().catch(()=>({}));
+ if (!response.ok || !result.ok) throw new Error(result.error || "Organizer action failed.");
+ return result;
+}
+document.getElementById("leaderboardKickSignIn").addEventListener("click",()=>{
+ location.href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/#login";
 });
+async function checkLeaderboardOrganizer() {
+ const key = localStorage.getItem(KICK_SESSION_KEY);
+ if (!key) { currentSession = null; renderEditor(); return; }
+ try {
+  const result = await leaderboardAdminRequest("verify");
+  currentSession = {username:result.username};
+  renderEditor();
+  document.getElementById("editorMessage").textContent="Signed in with Kick as "+result.username+". Only your Kick account can edit this leaderboard.";
+ } catch (error) {
+  currentSession = null;
+  renderEditor();
+  document.getElementById("editorMessage").textContent=error.message+" Use the Sign in with Kick button.";
+ }
+}
 const countdownStartInput=document.getElementById("countdownStartInput");
 const countdownEndInput=document.getElementById("countdownEndInput");
 const editCountdownButton=document.getElementById("editCountdown");
@@ -241,9 +261,10 @@ document.getElementById("saveCountdown").addEventListener("click",async()=>{
  if(!startValue||!endValue||!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){
   msg.textContent="Please choose valid start and end dates. The end date cannot be before the start date.";return;
  }
- const {data,error}=await client.from("leaderboard_countdown_settings").update({start_at:start.toISOString(),end_at:end.toISOString(),updated_at:new Date().toISOString()}).eq("id",true).select("start_at,end_at").single();
- if(error){msg.textContent="Timer save failed: "+error.message;return;}
- activeCountdownSettings={start:new Date(data.start_at),end:new Date(data.end_at)};
+ let result;
+ try { result=await leaderboardAdminRequest("update-countdown",{start_at:start.toISOString(),end_at:end.toISOString()}); }
+ catch(error){msg.textContent="Timer save failed: "+error.message;return;}
+ activeCountdownSettings={start:new Date(result.data.start_at),end:new Date(result.data.end_at)};
  updateCountdown();
  countdownStartInput.disabled=true;
  countdownEndInput.disabled=true;
@@ -257,15 +278,19 @@ document.getElementById("editRows").addEventListener("click",async e=>{
  if(e.target.classList.contains("saveRow")){
   const amount=Number(row.querySelector(".editAmount").value);
   if(!Number.isFinite(amount)||amount<0){msg.textContent="Enter a valid amount of zero or more.";return;}
-  const {error}=await client.from("leaderboard_entries").update({amount}).eq("username",username);
-  msg.textContent=error?"Save failed: "+error.message:"Saved "+username+". Everyone's leaderboard will update.";
-  if(!error)await loadLeaderboard();
+  try {
+   await leaderboardAdminRequest("update-entry",{username,amount});
+   msg.textContent="Saved "+username+". Everyone's leaderboard will update.";
+   await loadLeaderboard();
+  } catch(error) { msg.textContent="Save failed: "+error.message; }
  }
  if(e.target.classList.contains("deleteRow")){
   
-  const {error}=await client.from("leaderboard_entries").delete().eq("username",username);
-  msg.textContent=error?"Remove failed: "+error.message:"Removed "+username+".";
-  if(!error)await loadLeaderboard();
+  try {
+   await leaderboardAdminRequest("delete-entry",{username});
+   msg.textContent="Removed "+username+".";
+   await loadLeaderboard();
+  } catch(error) { msg.textContent="Remove failed: "+error.message; }
  }
 });
 document.getElementById("addForm").addEventListener("submit",async e=>{
@@ -274,13 +299,14 @@ document.getElementById("addForm").addEventListener("submit",async e=>{
  const amount=Number(document.getElementById("newAmount").value);
  const msg=document.getElementById("editorMessage");
  if(!username||!Number.isFinite(amount)||amount<0){msg.textContent="Enter a name and a valid non-negative amount.";return;}
- const {error}=await client.from("leaderboard_entries").insert({username,amount});
- msg.textContent=error?"Could not add supporter: "+error.message:"Added "+username+".";
- if(!error){e.target.reset();await loadLeaderboard();}
+ try {
+  await leaderboardAdminRequest("add-entry",{username,amount});
+  msg.textContent="Added "+username+".";
+  e.target.reset();await loadLeaderboard();
+ } catch(error) { msg.textContent="Could not add supporter: "+error.message; }
 });
-document.getElementById("logout").onclick=async()=>{await client.auth.signOut();document.getElementById("editorMessage").textContent="You are signed out. Viewers can still see the leaderboard.";};
-client.auth.onAuthStateChange((_event,session)=>{currentSession=session;renderEditor();});
-client.auth.getSession().then(({data})=>{currentSession=data.session;renderEditor();});
+document.getElementById("logout").onclick=()=>{currentSession=null;renderEditor();document.getElementById("editorMessage").textContent="Organizer controls closed. Your website Kick sign-in remains active.";};
+checkLeaderboardOrganizer();
 loadLeaderboard();
 client.channel("leaderboard-live").on("postgres_changes",{event:"*",schema:"public",table:"leaderboard_entries"},loadLeaderboard).subscribe(status=>{
  if(status==="SUBSCRIBED")document.getElementById("connection").textContent="💗💙 LIVE — connected to the shared leaderboard";
