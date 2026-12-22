@@ -90,23 +90,7 @@ read().then(st=>{fill(st.is_running&&st.ends_at?Math.max(0,Math.ceil((new Date(s
 
 <section class="panel"><h2 style="margin-top:0">Privileged access</h2><p class="muted">Only Jessica and Corey have full organizer controls. Other Kick accounts can browse the public pages and enter Guess the Balance, but cannot control Bonus Hunt, Cozies, Tournament, Giveaway, or Name Wheels.</p><div class="tablewrap"><table style="min-width:420px"><thead><tr><th>Kick account</th><th>Role</th><th>Action</th></tr></thead><tbody id="staff"><tr><td colspan="3" class="empty">Loading moderator list…</td></tr></tbody></table></div></section>
 <style>.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.obs-card{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px solid #52628c;border-radius:14px;background:#0e1530;color:#f8f9ff;text-decoration:none;transition:transform .16s,border-color .16s}.obs-card:hover{transform:translateY(-2px);border-color:#35d5ff}.obs-card strong{font-size:1rem;color:#65dfff}.obs-card a{color:#ff8bd6;font-weight:850;text-decoration:none}.obs-card a:hover{text-decoration:underline}</style>
-</main><script id="chaos-queen-starting-soon-controls">
-(()=>{const BASE="https://xbogfbyysrjttyfvzluh.supabase.co/rest/v1/slotbuddy_starting_soon?id=eq.1",KEY="sb_publishable_rU0twvbtzrYlKqqbuNPD6g_B38iNXt5",get=id=>document.getElementById(id);const status=get("cqStatus");if(!status)return;let busy=false;
-const headers={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-const say=t=>{status.textContent=t};
-async function read(){const r=await fetch(BASE,{headers});if(!r.ok)throw new Error("Couldn't read the Starting Soon timer.");const rows=await r.json();if(!rows.length)throw new Error("Starting Soon timer record is missing.");return rows[0]}
-async function write(patch){const r=await fetch(BASE,{method:"PATCH",headers,body:JSON.stringify(patch)});if(!r.ok)throw new Error("Couldn't save the timer. Please try again.");const rows=await r.json();if(!rows.length)throw new Error("Timer wasn't saved. Check the table permissions.");return rows[0]}
-function inputs(){const h=Number(get("cqHours").value),m=Number(get("cqMinutes").value),s=Number(get("cqSeconds").value);if(![h,m,s].every(Number.isInteger)||h<0||h>999||m<0||m>59||s<0||s>59)throw new Error("Enter valid hours, minutes, and seconds.");const n=h*3600+m*60+s;if(n<1)throw new Error("Set the timer to at least 1 second.");return n}
-function fill(n){n=Math.max(0,Number(n)||0);get("cqHours").value=Math.floor(n/3600);get("cqMinutes").value=Math.floor(n%3600/60);get("cqSeconds").value=n%60}
-async function act(fn){if(busy)return;busy=true;["cqSet","cqStart","cqPause","cqReset"].forEach(id=>get(id).disabled=true);try{await fn()}catch(e){say(e.message||"Timer update failed.")}finally{busy=false;["cqSet","cqStart","cqPause","cqReset"].forEach(id=>get(id).disabled=false)}}
-get("cqSet").addEventListener("click",()=>act(async()=>{const n=inputs();await write({duration_seconds:n,remaining_seconds:n,is_running:false,ends_at:null});fill(n);say("Timer set to "+format(n)+".")}));
-get("cqStart").addEventListener("click",()=>act(async()=>{const n=inputs();await write({duration_seconds:n,remaining_seconds:n,is_running:true,ends_at:new Date(Date.now()+n*1000).toISOString()});fill(n);say("Countdown started · "+format(n)+" remaining.")}));
-get("cqPause").addEventListener("click",()=>act(async()=>{const st=await read();let n=Number(st.remaining_seconds)||0;if(st.is_running&&st.ends_at)n=Math.max(0,Math.ceil((new Date(st.ends_at).getTime()-Date.now())/1000));await write({remaining_seconds:n,is_running:false,ends_at:null});fill(n);say("Countdown paused · "+format(n)+" remaining.")}));
-get("cqReset").addEventListener("click",()=>act(async()=>{const st=await read(),n=Number(st.duration_seconds)||inputs();await write({remaining_seconds:n,is_running:false,ends_at:null});fill(n);say("Countdown reset to "+format(n)+".")}));
-function format(n){const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-read().then(st=>{fill(st.is_running&&st.ends_at?Math.max(0,Math.ceil((new Date(st.ends_at)-Date.now())/1000)):st.remaining_seconds);say(st.is_running?"Countdown is running · synced with OBS.":"Timer ready · set any time you want.");}).catch(e=>say(e.message));
-})();
-</script><script>
+</main><script>
 const API="https://xbogfbyysrjttyfvzluh.supabase.co/functions/v1/slotbuddy-kick-login",SESSION_KEY="slotbuddy_kick_session",$=id=>document.getElementById(id);
 let loading=false;
 const fmt=value=>value?new Date(value).toLocaleString():"—";
