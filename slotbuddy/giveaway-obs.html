@@ -149,16 +149,21 @@ function renderWinner(data){
   $("timer").textContent="";
  }
 }
+let pollInFlight=false;
 async function poll(){
+ if(pollInFlight||document.hidden)return;
+ pollInFlight=true;
  try{
   const data=await readSnapshot();latestSnapshot=data;
   renderEntries(data);renderStatus(data);
   if(data.roll?.id&&data.roll.id!==lastRollId&&!rolling)animateRoll(data.roll);
   if(!rolling)renderWinner(data);
  }catch(e){$("status").textContent="RECONNECTING…";}
+ finally{pollInFlight=false;}
 }
 poll();
-setInterval(poll,1000);
+setInterval(poll,5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll();});
 setInterval(()=>{if(latestSnapshot&&!rolling)renderWinner(latestSnapshot);},250);
 </script>
 <style id="site-snowflakes-style">
