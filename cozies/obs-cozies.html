@@ -75,11 +75,14 @@ function render(s){
   $("entries").innerHTML='<div class="empty">No Cozies bonuses have been saved yet. They will scroll here as bonuses are added.</div>';
  }
 }
+let refreshInFlight=false;
 async function refresh(){
+ if(refreshInFlight||document.hidden)return;refreshInFlight=true;
  try{const r=await fetch(API+"?action=snapshot",{cache:"no-store"});const s=await r.json();if(!r.ok||s.error)throw new Error(s.error||"Unable to load");render(s);$("live").textContent="● LIVE";$("live").style.color="#a7f3d0";}
  catch(e){$("live").textContent="● RECONNECTING";$("live").style.color="#ffd76a";}
+ finally{refreshInFlight=false;}
 }
-refresh();setInterval(refresh,3000);
+refresh();setInterval(refresh,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 </script>
 <style id="site-snowflakes-style">
 #siteSnowflakes{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;contain:strict}
