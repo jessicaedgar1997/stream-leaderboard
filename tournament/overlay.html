@@ -96,8 +96,9 @@ function draw(data){
  renderCurrent();
 }
 
-async function refresh(){try{const r=await fetch(ENDPOINT,{cache:"no-store"});if(!r.ok)throw new Error("Could not load bracket");const data=await r.json();draw(data);}catch(e){document.getElementById("status").textContent="RECONNECTING";}}
-refresh();setInterval(refresh,1000);
+let refreshInFlight=false;
+async function refresh(){if(refreshInFlight||document.hidden)return;refreshInFlight=true;try{const r=await fetch(ENDPOINT,{cache:"no-store"});if(!r.ok)throw new Error("Could not load bracket");const data=await r.json();draw(data);}catch(e){document.getElementById("status").textContent="RECONNECTING";}finally{refreshInFlight=false;}}
+refresh();setInterval(refresh,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 </script>
 </body>
 </html>
