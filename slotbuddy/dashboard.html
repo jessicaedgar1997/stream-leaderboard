@@ -58,6 +58,7 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 </details>
 <p class="muted" style="margin:10px 0 0">Open this dropdown to see the Kick usernames that are currently signed in.</p>
 </section>
+<section class="panel" id="privateToolsPanel" hidden><h2 style="margin-top:0">💸 Private tools</h2><p class="muted">Organizer-only tools for Jessica and Corey.</p><div class="obs-grid"><div class="obs-card"><strong>💗 Tips Tracker</strong><span class="muted">Add chatters, record tips you send, and see totals and tip history.</span><a href="./tips-tracker.html">Open Tips Tracker →</a></div></div></section>
 <div class="stats"><div class="stat"><strong id="total">—</strong><span class="muted">Total accounts</span></div><div class="stat"><strong id="active">—</strong><span class="muted">Currently signed in</span></div><div class="stat"><strong id="visits">—</strong><span class="muted">Total sign-ins</span></div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="refresh" type="button">Refresh list</button><span class="muted" id="updated">Manual refresh · Waiting for organizer access…</span></div><div class="status" id="status" role="status" aria-live="polite"></div></section>
 
@@ -86,7 +87,7 @@ get("cqPause").addEventListener("click",()=>act(async()=>{const st=await read();
 get("cqReset").addEventListener("click",()=>act(async()=>{const st=await read(),n=Number(st.duration_seconds)||inputs();await write({remaining_seconds:n,is_running:false,ends_at:null});fill(n);say("Reset to "+fmt(n)+".")}));
 read().then(st=>{fill(st.is_running&&st.ends_at?Math.max(0,Math.ceil((new Date(st.ends_at)-Date.now())/1000)):st.remaining_seconds);say(st.is_running?"Countdown running · synced with OBS.":"Timer ready.");}).catch(e=>say(e.message));
 })();</script>
-<section class="panel" id="privateToolsPanel" hidden><h2 style="margin-top:0">💸 Private tools</h2><p class="muted">Organizer-only tools for Jessica and Corey.</p><div class="obs-grid"><div class="obs-card"><strong>💗 Tips Tracker</strong><span class="muted">Add chatters, record tips you send, and see totals and tip history.</span><a href="./tips-tracker.html">Open Tips Tracker →</a></div></div></section>
+
 
 <section class="panel"><h2 style="margin-top:0">Privileged access</h2><p class="muted">Only Jessica and Corey have full organizer controls. Other Kick accounts can browse the public pages and enter Guess the Balance, but cannot control Bonus Hunt, Cozies, Tournament, Giveaway, or Name Wheels.</p><div class="tablewrap"><table style="min-width:420px"><thead><tr><th>Kick account</th><th>Role</th><th>Action</th></tr></thead><tbody id="staff"><tr><td colspan="3" class="empty">Loading moderator list…</td></tr></tbody></table></div></section>
 <style>.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.obs-card{display:flex;flex-direction:column;gap:8px;padding:15px;border:1px solid #52628c;border-radius:14px;background:#0e1530;color:#f8f9ff;text-decoration:none;transition:transform .16s,border-color .16s}.obs-card:hover{transform:translateY(-2px);border-color:#35d5ff}.obs-card strong{font-size:1rem;color:#65dfff}.obs-card a{color:#ff8bd6;font-weight:850;text-decoration:none}.obs-card a:hover{text-decoration:underline}</style>
