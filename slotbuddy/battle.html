@@ -18,6 +18,24 @@
 .ring-ropes:before{left:-16px;right:-16px;top:0;height:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#f1f5fa 22%,#aab8c9 56%,#66778e 78%,#e8eef6 100%);box-shadow:0 35px 0 0 #9baabe,0 36px 0 0 #eef3fa,0 70px 0 0 #9baabe,0 71px 0 0 #eef3fa,0 105px 0 0 #9baabe,0 106px 0 0 #eef3fa;filter:drop-shadow(0 3px 2px #000b)}
 .ring-ropes:after{left:-22px;right:-22px;top:-15px;bottom:-4px;background:linear-gradient(90deg,#eaf0f8 0 18px,transparent 18px calc(100% - 18px),#eaf0f8 calc(100% - 18px));filter:drop-shadow(3px 4px 4px #000b);z-index:-1}
 @media(max-width:650px){.ring-ropes{inset:30% 5% 17%;border-left-width:11px;border-right-width:11px}.ring-ropes:before{left:-11px;right:-11px;height:10px;box-shadow:0 28px 0 0 #9baabe,0 29px 0 0 #eef3fa,0 56px 0 0 #9baabe,0 57px 0 0 #eef3fa,0 84px 0 0 #9baabe,0 85px 0 0 #eef3fa}.ring-ropes:after{left:-16px;right:-16px}}
+
+/* Ring rope fix v2: visibly lower, four separate rounded cables, stronger 3D depth */
+.ring-ropes{
+  z-index:3!important;
+  inset:36% 7% 8%!important;
+  border:0!important;
+  background:
+    linear-gradient(90deg, transparent 0 2.2%, #e9f0f8 2.2% 3.4%, transparent 3.4% 96.6%, #e9f0f8 96.6% 97.8%, transparent 97.8%),
+    repeating-linear-gradient(to bottom,
+      transparent 0%, transparent 17%,
+      #ffffff 17.2%, #f2f6fc 18%, #aab8ca 19%, #586b84 19.7%,
+      transparent 20.3%, transparent 25%);
+  filter:drop-shadow(0 5px 3px #000c);
+  pointer-events:none;
+}
+.ring-ropes:before{content:none!important}
+.ring-ropes:after{content:none!important}
+@media(max-width:650px){.ring-ropes{inset:37% 5% 9%!important}}
 </style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
