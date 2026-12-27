@@ -31,9 +31,9 @@
 .fighter.hit .animal-svg{animation:contact-recoil .48s cubic-bezier(.2,.8,.25,1)!important}
 .fighter.dodge .animal-svg{animation:directional-dodge .5s ease-in-out!important}
 .fighter.impact:after{content:"✦";position:absolute;z-index:9;left:50%;top:38%;font-size:2.7rem;font-weight:1000;color:#fff;text-shadow:0 0 8px var(--pink),0 0 18px var(--blue);pointer-events:none;animation:impact-burst .42s ease-out forwards}
-@keyframes contact-lunge{0%,100%{transform:translate(0,0) rotate(0)}32%{transform:translate(calc(var(--strike-x,110px)*.18),calc(var(--strike-y,0px)*.2)) rotate(2deg)}53%,64%{transform:translate(var(--strike-x,110px),var(--strike-y,0px)) rotate(-4deg)}82%{transform:translate(calc(var(--strike-x,110px)*.22),0) rotate(1deg)}}
-@keyframes contact-recoil{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(calc(var(--recoil-x,30px)*.55),-4px) rotate(7deg)}48%{transform:translate(var(--recoil-x,30px),-9px) rotate(13deg)}75%{transform:translate(calc(var(--recoil-x,30px)*.35),2px) rotate(-3deg)}}
-@keyframes directional-dodge{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(calc(var(--dodge-x,-42px)*.45),-4px) rotate(-5deg)}55%{transform:translate(var(--dodge-x,-42px),8px) rotate(-11deg) scale(.96,.91)}82%{transform:translate(calc(var(--dodge-x,-42px)*.35),2px) rotate(3deg)}}
+@keyframes contact-lunge{0%,100%{transform:translate(0,0) rotate(0)}32%{transform:translate(24px,0) rotate(2deg)}53%,64%{transform:translate(var(--strike-x,110px),var(--strike-y,0px)) rotate(-4deg)}82%{transform:translate(18px,0) rotate(1deg)}}
+@keyframes contact-recoil{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(16px,-4px) rotate(7deg)}48%{transform:translate(var(--recoil-x,30px),-9px) rotate(13deg)}75%{transform:translate(10px,2px) rotate(-3deg)}}
+@keyframes directional-dodge{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-18px,-4px) rotate(-5deg)}55%{transform:translate(var(--dodge-x,-42px),8px) rotate(-11deg) scale(.96,.91)}82%{transform:translate(-12px,2px) rotate(3deg)}}
 @keyframes impact-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-25deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(25deg)}}
 
 </style></head><body>
@@ -193,9 +193,9 @@ function attack(){
  t.classList.remove("hit","dodge","impact");
  const direction=Math.sign(target.x-attacker.x)|| (attacker.x>50?-1:1);
  const vertical=target.y-attacker.y;
- const reach=Math.min(168,Math.max(82,Math.abs(target.x-attacker.x)*2.75));
+ const reach=Math.min(250,Math.max(100,Math.abs(target.x-attacker.x)*6.8+Math.abs(vertical)*1.5));
  a.style.setProperty("--strike-x",(direction*reach)+"px");
- a.style.setProperty("--strike-y",Math.max(-24,Math.min(24,vertical*1.05))+"px");
+ a.style.setProperty("--strike-y",Math.max(-78,Math.min(78,vertical*3.5))+"px");
  t.style.setProperty("--recoil-x",(direction*30)+"px");
  t.style.setProperty("--dodge-x",(-direction*42)+"px");
  const punchSide=Math.random()<.5?"punch-left":"punch-right";
