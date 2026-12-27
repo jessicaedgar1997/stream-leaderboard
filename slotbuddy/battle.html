@@ -341,13 +341,13 @@ function placeFighters(){
    (dino)?'<path class="scales" d="M65 88l8-9 8 9 8-9 8 9 8-9 8 9 8-9 8 9"/>':
    (tiger)?'<path class="stripes" d="M64 91l15 8-9 12m51-20-13 8 9 12M69 125l15-5m35 5-14-5"/>':
    (raccoon)?'<path class="rings" d="M30 94q12 8 18 0m-18 12q12 8 18 0"/>':"";
-  const bodyPath=(bear||panda)?'M65 72Q43 78 43 103L45 133Q48 158 71 165Q95 176 119 163Q141 151 137 126L132 98Q128 77 110 72Q88 63 65 72Z':
-   (wolf||fox)?'M72 72Q57 79 58 101L61 130Q65 151 81 158L91 151L101 158Q121 151 124 130L127 101Q127 79 111 72Q91 66 72 72Z':
+  const bodyPath=(bear||panda)?'M65 72Q51 72 49 91L54 116Q58 132 67 143L61 163Q58 176 75 179L88 171L94 153L101 171L116 179Q133 176 128 161L121 141Q133 128 135 111L132 91Q128 73 111 72Q91 65 65 72Z':
+   (wolf||fox)?'M69 72Q56 76 57 96L61 119Q65 137 77 148L72 166Q70 179 85 180L94 165L99 165L109 180Q125 179 122 165L117 147Q128 133 129 114L127 94Q125 76 111 72Q91 66 69 72Z':
    (frog)?'M65 80Q48 86 50 111L54 143Q59 160 76 164L90 151L105 164Q124 159 129 141L132 111Q132 86 114 80Q89 72 65 80Z':
    (cow)?'M65 73Q47 81 49 105L48 139Q52 160 73 165L91 154L109 165Q131 158 133 137L131 103Q129 80 111 73Q88 66 65 73Z':
    (pig)?'M67 75Q51 82 52 106L54 137Q58 159 78 165Q98 171 116 160Q133 150 130 126L128 101Q124 81 108 75Q87 68 67 75Z':
    (dino||dragon||croc)?'M68 74Q50 80 52 104L56 136Q60 156 79 161L92 151L108 160Q127 151 130 130L130 101Q126 80 110 74Q88 66 68 74Z':
-   'M68 73Q54 76 51 94L47 119Q48 143 69 153Q90 166 113 153Q135 142 136 119L131 93Q127 76 113 73Q91 65 68 73Z';
+   'M68 73Q55 75 53 92L55 116Q58 135 72 147L68 164Q65 179 82 180L93 164L99 164L111 180Q128 179 124 164L119 146Q132 132 134 114L131 92Q127 75 113 73Q91 65 68 73Z';
   const chestPath=(bear||panda)?'M76 91Q91 83 106 91Q121 111 113 143Q100 157 85 146Q69 132 72 108Q72 98 76 91Z':
    (wolf||fox)?'M80 91Q91 86 102 91Q112 111 105 139L91 149L78 138Q71 112 80 91Z':
    'M78 91Q91 83 105 91Q119 109 111 137Q101 151 87 145Q70 132 73 108Q74 97 78 91Z';
@@ -387,7 +387,7 @@ function placeFighters(){
      <path class="toe-line" d="M145 121q4 3 7 2m-8 7q4-1 7-5"/><g class="glove-right"><path d="M128 108Q125 97 137 91Q151 85 161 97L166 111Q169 124 157 132L144 134Q130 130 128 118Z" fill="${f.id%2===0?"#167be8":"#ff39b9"}" stroke="#f5f7ff" stroke-width="2.4"/><path d="M131 111Q146 118 165 108" fill="none" stroke="#ffffff99" stroke-width="3" stroke-linecap="round"/><path d="M132 128l-1 8 18 5 12-9" fill="${f.id%2===0?"#0d4fa4":"#c21883"}" stroke="#dbeafe" stroke-width="1.5"/><ellipse cx="145" cy="101" rx="8" ry="4" fill="#ffffff55"/></g>
     </g>
     <!-- Animal head and species-specific ears -->
-    <g class="head-group">
+    <g class="head-group" transform="translate(20 9) scale(.78)">
      ${ears}
      <path class="head-shape" fill="url(#fur-${f.id})" d="${headShape.match(/d="([^"]+)"/)?.[1]||'M61 45Q60 14 96 13Q132 14 134 47Q132 78 99 82Q66 78 61 45Z'}"/><ellipse cx="91" cy="27" rx="24" ry="11" fill="url(#shine-${f.id})" opacity=".82" pointer-events="none"/>
      ${faceMarks}
