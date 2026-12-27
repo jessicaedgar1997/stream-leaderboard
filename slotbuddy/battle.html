@@ -52,7 +52,8 @@
 .fighter.strike .animal-svg,.fighter.hit .animal-svg{filter:drop-shadow(0 0 5px #fff8) drop-shadow(0 12px 8px #000d) saturate(1.45) contrast(1.15)!important}
 .fighter.impact:after{content:"✦ POW!";left:50%;top:35%;font-size:1.05rem;padding:5px 9px;border:2px solid #fff;border-radius:8px;background:linear-gradient(110deg,#ff39b9,#65dfff);color:#160d25;text-shadow:none;box-shadow:0 3px 0 #160d25;transform:rotate(-9deg);animation:comic-pow .42s ease-out forwards}
 @keyframes comic-pow{0%{opacity:0;scale:.35}35%{opacity:1;scale:1.15}100%{opacity:0;scale:1.35}}
-\n</style></head><body>
+
+</style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
 <div class="controls"><label class="field">Number of fighters<select id="count"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label class="field">Battle length (minutes)<input id="minutes" type="number" min="0" max="60" placeholder="Minutes"></label><label class="field">Seconds<input id="seconds" type="number" min="0" max="59" placeholder="Seconds"></label><button type="button" class="btn" id="build">Set up fighters</button></div>
@@ -80,7 +81,8 @@ function placeFighters(){
   const j=Math.floor(Math.random()*(i+1));
   [shuffledAnimals[i],shuffledAnimals[j]]=[shuffledAnimals[j],shuffledAnimals[i]];
  }
- const rowCount=Math.ceil(inputs.length/2);\n const roster=inputs.map((x,i)=>({name:x.value.trim()||"Fighter "+(i+1),animal:shuffledAnimals[i],hp:100,x:i%2===0?32:68,y:rowCount===1?78:68+Math.round(Math.floor(i/2)*16/(rowCount-1)),id:i}));
+ const rowCount=Math.ceil(inputs.length/2);
+ const roster=inputs.map((x,i)=>({name:x.value.trim()||"Fighter "+(i+1),animal:shuffledAnimals[i],hp:100,x:i%2===0?32:68,y:rowCount===1?78:68+Math.round(Math.floor(i/2)*16/(rowCount-1)),id:i}));
  fighters=roster;
  roster.forEach(f=>{
   const el=document.createElement("div");
