@@ -149,13 +149,34 @@ function updateClockPreview(){const m=$("minutes").value,s=$("seconds").value;if
 function build(){stop();ended=false;$("winner").classList.remove("show");fighters=[];const count=Number($("count").value);const currentNames=[...names.querySelectorAll("input")].map(x=>x.value);const oldNames=currentNames.some(x=>x.trim())?currentNames:(priorRoster?.names||currentNames);names.innerHTML=Array.from({length:count},(_,i)=>'<label class="name-row"><input maxlength="24" aria-label="Fighter '+(i+1)+' name" placeholder="Chatter '+(i+1)+'" value="'+esc(oldNames[i]||"").replace(/"/g,"&quot;")+'"></label>').join("");$("setupStatus").textContent=count+" fighter name slots ready.";arena.querySelectorAll(".fighter").forEach(n=>n.remove());updateClockPreview();$("battleStatus").textContent="Names saved on this device. Enter a battle length, then start the battle.";saveRoster()}
 function placeFighters(){
  const inputs=[...names.querySelectorAll("input")];
- // Shuffle the animal list once per battle, then deal without replacement.
+ // Deal unique species, then avoid repeating the previous lineup for this fighter count.
  const distinctAnimals=[...new Map(animals.map(animal=>[animal.e,animal])).values()];
- const shuffledAnimals=[...distinctAnimals];
- for(let i=shuffledAnimals.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [shuffledAnimals[i],shuffledAnimals[j]]=[shuffledAnimals[j],shuffledAnimals[i]];
+ const previousKey="slotbuddy_animal_battle_last_lineup_"+inputs.length;
+ let previousLineup="";
+ try{previousLineup=localStorage.getItem(previousKey)||""}catch(e){}
+ const shuffleRoster=()=>{
+  const deck=[...distinctAnimals];
+  for(let i=deck.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  return deck.slice(0,inputs.length);
+ };
+ let shuffledAnimals=shuffleRoster();
+ const lineupKey=list=>list.map(animal=>animal.e).join("|");
+ // For fewer than the full roster, redraw if the same species set would repeat.
+ // For a full 16-fighter battle, all species are required, so ensure their order changes.
+ for(let attempt=0;attempt<40;attempt++){
+  const candidate=shuffleRoster(),key=lineupKey(candidate);
+  const sameSet=inputs.length<distinctAnimals.length&&key.split("|").sort().join("|")===previousLineup.split("|").sort().join("|");
+  if(key!==previousLineup&&!sameSet){shuffledAnimals=candidate;break}
  }
+ let chosenKey=lineupKey(shuffledAnimals);
+ if(chosenKey===previousLineup&&shuffledAnimals.length>1){
+  shuffledAnimals.push(shuffledAnimals.shift());
+  chosenKey=lineupKey(shuffledAnimals);
+ }
+ try{localStorage.setItem(previousKey,chosenKey)}catch(e){}
  const rowCount=Math.ceil(inputs.length/2);
  const roster=inputs.map((x,i)=>({name:x.value.trim()||"Fighter "+(i+1),animal:shuffledAnimals[i],hp:100,x:i%2===0?32:68,y:rowCount===1?78:68+Math.round(Math.floor(i/2)*16/(rowCount-1)),id:i}));
  fighters=roster;
