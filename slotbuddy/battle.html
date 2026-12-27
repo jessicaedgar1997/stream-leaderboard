@@ -53,12 +53,86 @@
 .fighter.impact:after{content:"✦ POW!";left:50%;top:35%;font-size:1.05rem;padding:5px 9px;border:2px solid #fff;border-radius:8px;background:linear-gradient(110deg,#ff39b9,#65dfff);color:#160d25;text-shadow:none;box-shadow:0 3px 0 #160d25;transform:rotate(-9deg);animation:comic-pow .42s ease-out forwards}
 @keyframes comic-pow{0%{opacity:0;scale:.35}35%{opacity:1;scale:1.15}100%{opacity:0;scale:1.35}}
 
+
+/* Full neon arena inspired by the approved reference artwork */
+.arena{isolation:isolate;min-height:570px;border:3px solid #252b55!important;border-radius:20px!important;overflow:hidden;background:
+ radial-gradient(ellipse at 12% 2%,#36dfff88 0,transparent 23%),
+ radial-gradient(ellipse at 88% 2%,#ff39b988 0,transparent 23%),
+ radial-gradient(ellipse at 50% 0%,#283a83 0,transparent 50%),
+ linear-gradient(180deg,#090b27 0%,#14123a 47%,#080b22 100%)!important;
+ box-shadow:inset 0 0 90px #02030dcc,0 18px 42px #000b!important}
+.arena:before,.arena:after{content:none!important}
+.arena-lights{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+ linear-gradient(112deg,transparent 0 8%,#28cfff20 12%,transparent 23%),
+ linear-gradient(248deg,transparent 0 8%,#ff38b520 12%,transparent 23%),
+ radial-gradient(ellipse at 8% 15%,#4eeaffcc 0 1.2%,#4eeaff55 2.4%,transparent 13%),
+ radial-gradient(ellipse at 92% 15%,#ff48c5cc 0 1.2%,#ff48c555 2.4%,transparent 13%),
+ radial-gradient(ellipse at 27% 8%,#ff49c988 0 1%,transparent 10%),
+ radial-gradient(ellipse at 73% 8%,#3bdcff99 0 1%,transparent 10%)}
+.arena-crowd{position:absolute;z-index:0;inset:15% 0 25%;opacity:.8;background:
+ radial-gradient(ellipse at 12% 55%,#11112d 0 2%,transparent 2.5%),
+ radial-gradient(ellipse at 19% 46%,#171638 0 2.4%,transparent 3%),
+ radial-gradient(ellipse at 28% 58%,#11112c 0 2.6%,transparent 3.2%),
+ radial-gradient(ellipse at 39% 48%,#171638 0 2.3%,transparent 3%),
+ radial-gradient(ellipse at 51% 58%,#11112c 0 2.7%,transparent 3.3%),
+ radial-gradient(ellipse at 62% 48%,#171638 0 2.4%,transparent 3%),
+ radial-gradient(ellipse at 73% 56%,#11112c 0 2.8%,transparent 3.4%),
+ radial-gradient(ellipse at 84% 47%,#171638 0 2.5%,transparent 3.1%),
+ radial-gradient(ellipse at 94% 58%,#11112c 0 2.5%,transparent 3.1%),
+ repeating-linear-gradient(90deg,transparent 0 22px,#34235b55 23px 26px,transparent 27px 43px),
+ linear-gradient(180deg,transparent 0%,#090a22 82%)}
+.arena-floor{position:absolute;z-index:1;left:2%;right:2%;bottom:0;height:34%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:
+ radial-gradient(ellipse at 50% 0%,#fff8 0,transparent 48%),
+ linear-gradient(90deg,#ff39b944,#343c8c88 45%,#65dfff55),
+ repeating-linear-gradient(90deg,transparent 0 24%,#ffffff18 24.2% 24.7%),
+ linear-gradient(180deg,#b9c9ff 0%,#414b94 12%,#161d50 100%);
+ border-top:4px solid #e8eaff;box-shadow:0 -8px 26px #ff39b955}
+.floor-crown{position:absolute;left:50%;top:26%;transform:translateX(-50%);font-size:clamp(3rem,8vw,6rem);font-weight:1000;line-height:1;color:#ff55c966;text-shadow:0 0 12px #ff39b9aa,0 0 18px #65dfff88;filter:drop-shadow(0 4px 2px #080a25)}
+.ring-ropes{z-index:3!important;inset:36% 5% 11%!important;border:0!important;background:linear-gradient(to bottom,
+ transparent 0 9%,#ff39b9 9.5%,#ffd9f3 10.2%,#9b1b70 12%,transparent 13% 37%,
+ #65dfff 37.5%,#e0fbff 38.2%,#176a9b 40%,transparent 41% 65%,
+ #ff39b9 65.5%,#ffd9f3 66.2%,#9b1b70 68%,transparent 69% 100%)!important;
+ filter:drop-shadow(0 4px 3px #000d)!important;pointer-events:none}
+.ring-ropes:before,.ring-ropes:after{content:none!important}
+.corner-pad{position:absolute;z-index:4;top:42%;height:34%;width:7%;border-radius:10px;border:3px solid #ffffffaa;display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,3vw,2.4rem);font-weight:1000;text-shadow:0 3px 4px #0009;box-shadow:inset 5px 0 10px #fff5,inset -5px 0 10px #0006,0 7px 12px #000b}
+.corner-pad.left{left:3%;background:linear-gradient(90deg,#ff8ad7,#f00091 45%,#a90066);color:#fff}
+.corner-pad.right{right:3%;background:linear-gradient(90deg,#167bdc,#159eea 45%,#07519d);color:#fff}
+.battle-hud{position:absolute;z-index:10;top:12px;left:3%;right:3%;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.hud-player{min-width:0;padding:7px 11px;border:2px solid #fff9;border-radius:15px;background:linear-gradient(100deg,#15112feF,#171b43eF);box-shadow:0 5px 15px #0009}
+.hud-player.right{text-align:right}
+.hud-name{font-weight:1000;font-size:clamp(.75rem,2vw,1.1rem);text-shadow:0 2px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-meter{height:13px;margin-top:5px;border:2px solid #fff;border-radius:99px;background:#100d29;overflow:hidden;box-shadow:inset 0 2px 4px #0009}
+.hud-meter i{display:block;width:100%;height:100%;transition:width .25s ease}
+.hud-player.left .hud-meter i{background:linear-gradient(90deg,#ff78d1,#ff16a8)}
+.hud-player.right .hud-meter i{margin-left:auto;background:linear-gradient(90deg,#1685ff,#69e7ff)}
+.versus-mark{font-size:clamp(1.4rem,4vw,2.8rem);font-weight:1000;font-style:italic;color:#fff;text-shadow:3px 3px 0 #ff159f,-3px -3px 0 #159fff,0 0 15px #fff8;letter-spacing:-.08em}
+.arena-title{top:22%;font-size:.72rem;letter-spacing:.2em;color:#d9eaff;opacity:.8}
+.clock{z-index:10;top:29%;font-size:clamp(1.3rem,3vw,2rem);padding:3px 12px;border:1px solid #ffffff55;border-radius:12px;background:#080b26aa;box-shadow:0 4px 14px #0008}
+.fighter{z-index:6!important;width:clamp(112px,17%,170px)!important}
+.fighter .animal-svg{width:100%!important;height:auto!important;max-height:230px;filter:drop-shadow(0 8px 0 #090611) drop-shadow(0 14px 8px #000d) saturate(1.35) contrast(1.12)!important}
+.fighter .health{border:2px solid #fff;background:#15102c;height:12px}
+.fighter .health-fill{background:linear-gradient(90deg,#ff28a9,#65dfff)!important}
+.fighter .fighter-name{padding:3px 9px;border:1px solid #fff9;border-radius:99px;background:#11102bdc;font-size:.8rem}
+.fighter:before{bottom:4px;width:78%;height:16px;background:radial-gradient(ellipse,#06081ddd 0%,#06081d77 55%,transparent 76%)}
+.winner-banner{z-index:15!important;background:#080b22ed!important}
+@media(max-width:650px){
+ .arena{min-height:590px!important}
+ .battle-hud{top:8px;gap:5px;left:2%;right:2%}
+ .hud-player{padding:5px 6px;border-radius:10px}
+ .hud-meter{height:10px}
+ .ring-ropes{inset:38% 4% 12%!important}
+ .corner-pad{top:44%;height:31%;width:8%}
+ .fighter{width:25%!important}
+ .arena-title{top:23%}
+ .clock{top:29%}
+}
+
 </style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
 <div class="controls"><label class="field">Number of fighters<select id="count"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label class="field">Battle length (minutes)<input id="minutes" type="number" min="0" max="60" placeholder="Minutes"></label><label class="field">Seconds<input id="seconds" type="number" min="0" max="59" placeholder="Seconds"></label><button type="button" class="btn" id="build">Set up fighters</button></div>
 <div class="names" id="names"><label class="name-row"><input maxlength="24" aria-label="Fighter 1 name" placeholder="Chatter 1" value=""></label><label class="name-row"><input maxlength="24" aria-label="Fighter 2 name" placeholder="Chatter 2" value=""></label></div><div class="controls" style="margin-top:16px"><button type="button" class="btn" id="start">⚔️ Start Battle</button><button type="button" class="btn" id="reset">↻ Reset</button><span class="muted" id="setupStatus">Add 2–10 names to get started.</span></div></section>
-<section class="panel"><div class="arena" id="arena"><div class="ring-ropes" aria-hidden="true"></div><div class="arena-title">CHAOS QUEEN · WILD BATTLE</div><div class="clock" id="clock"></div><div class="winner-banner" id="winner"><div class="crown">👑🏆👑</div><div class="winner-dancer" id="winnerDancer"></div><h2 id="winnerName">WINNER!</h2><p id="winnerText">THE ARENA CHAMPION</p><div style="font-size:2.4rem;margin-top:14px">🎉 ✨ 🎉</div></div></div><div class="status" id="battleStatus" aria-live="polite">Waiting for fighters…</div></section>
+<section class="panel"><div class="arena" id="arena"><div class="arena-lights" aria-hidden="true"></div><div class="arena-crowd" aria-hidden="true"></div><div class="arena-floor" aria-hidden="true"><div class="floor-crown">♛</div></div><div class="corner-pad left" aria-hidden="true">♛</div><div class="corner-pad right" aria-hidden="true">♛</div><div class="battle-hud"><div class="hud-player left"><div class="hud-name" id="hudNameLeft">FIGHTER 1</div><div class="hud-meter"><i id="hudHealthLeft"></i></div></div><div class="versus-mark">VS</div><div class="hud-player right"><div class="hud-name" id="hudNameRight">FIGHTER 2</div><div class="hud-meter"><i id="hudHealthRight"></i></div></div></div><div class="ring-ropes" aria-hidden="true"></div><div class="arena-title">CHAOS QUEEN · WILD BATTLE</div><div class="clock" id="clock"></div><div class="winner-banner" id="winner"><div class="crown">👑🏆👑</div><div class="winner-dancer" id="winnerDancer"></div><h2 id="winnerName">WINNER!</h2><p id="winnerText">THE ARENA CHAMPION</p><div style="font-size:2.4rem;margin-top:14px">🎉 ✨ 🎉</div></div></div><div class="status" id="battleStatus" aria-live="polite">Waiting for fighters…</div></section>
 <section class="panel rules"><strong style="color:var(--blue)">How the battle works</strong><br>Every animal starts with full health and stays in its spot opposite an opponent. They throw punches and react when hit without wandering around the arena. If the timer runs out, the fighter with the most health wins. If everyone but one is knocked out, that fighter wins immediately.</section></main>
 <script>
 (()=>{const $=id=>document.getElementById(id),animals=[{e:"🦁",fur:"#c58a32",light:"#f4d28b",mark:"#75431f",ears:"round",tail:"tuft"},{e:"🐯",fur:"#e88728",light:"#ffe0a1",mark:"#34202a",ears:"round",tail:"long"},{e:"🐻",fur:"#805033",light:"#d8ae7d",mark:"#4b2d22",ears:"round",tail:"short"},{e:"🐺",fur:"#8795a4",light:"#e1e7e9",mark:"#46515f",ears:"point",tail:"long"},{e:"🦊",fur:"#e77b32",light:"#fff0d5",mark:"#783a24",ears:"point",tail:"fluffy"},{e:"🐼",fur:"#f4f0e8",light:"#25232c",mark:"#25232c",ears:"round",tail:"short"},{e:"🐸",fur:"#66bd59",light:"#c8ef83",mark:"#348b49",ears:"frog",tail:"none"},{e:"🐵",fur:"#a66b3d",light:"#f0c08a",mark:"#633d2c",ears:"round",tail:"long"},{e:"🐮",fur:"#eee8d8",light:"#f4b6ad",mark:"#39313a",ears:"flop",tail:"tuft"},{e:"🐷",fur:"#f3a5b8",light:"#ffd6d9",mark:"#c86f91",ears:"point",tail:"curl"},{e:"🐲",fur:"#4ba66b",light:"#b5df8c",mark:"#24644e",ears:"horn",tail:"long"},{e:"🦖",fur:"#5caa63",light:"#b7d78c",mark:"#31724b",ears:"dino",tail:"long"},{e:"🐊",fur:"#548c50",light:"#b6c77b",mark:"#345d3a",ears:"flat",tail:"long"},{e:"🦝",fur:"#85818a",light:"#e0d8cb",mark:"#34313b",ears:"round",tail:"ring"},{e:"🐰",fur:"#e6d6cc",light:"#fff1ec",mark:"#b77e91",ears:"long",tail:"short"},{e:"🐨",fur:"#929ba2",light:"#f0e6d9",mark:"#606a73",ears:"round",tail:"short"}],names=$("names"),arena=$("arena");let fighters=[],timer=null,remaining=120,totalDuration=120,running=false,ended=false,attackLoop=null;
@@ -76,7 +150,8 @@ function build(){stop();ended=false;$("winner").classList.remove("show");fighter
 function placeFighters(){
  const inputs=[...names.querySelectorAll("input")];
  // Shuffle the animal list once per battle, then deal without replacement.
- const shuffledAnimals=[...animals];
+ const distinctAnimals=[...new Map(animals.map(animal=>[animal.e,animal])).values()];
+ const shuffledAnimals=[...distinctAnimals];
  for(let i=shuffledAnimals.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [shuffledAnimals[i],shuffledAnimals[j]]=[shuffledAnimals[j],shuffledAnimals[i]];
@@ -84,6 +159,7 @@ function placeFighters(){
  const rowCount=Math.ceil(inputs.length/2);
  const roster=inputs.map((x,i)=>({name:x.value.trim()||"Fighter "+(i+1),animal:shuffledAnimals[i],hp:100,x:i%2===0?32:68,y:rowCount===1?78:68+Math.round(Math.floor(i/2)*16/(rowCount-1)),id:i}));
  fighters=roster;
+ updateBattleHud();
  roster.forEach(f=>{
   const el=document.createElement("div");
   el.className="fighter"+(f.x>50?" face-left":"");
@@ -195,7 +271,8 @@ function placeFighters(){
  });
 }
 
-function paint(){fighters.forEach(f=>{const el=$("fighter-"+f.id);if(!el)return;el.querySelector(".health-fill").style.width=f.hp+"%";el.classList.toggle("out",f.hp<=0);if(f.hp<=0)el.style.pointerEvents="none"})}
+function updateBattleHud(){const left=fighters[0],right=fighters[1];const ln=$("hudNameLeft"),rn=$("hudNameRight"),lh=$("hudHealthLeft"),rh=$("hudHealthRight");if(ln)ln.textContent=left?left.name:"FIGHTER 1";if(rn)rn.textContent=right?right.name:"FIGHTER 2";if(lh)lh.style.width=(left?left.hp:100)+"%";if(rh)rh.style.width=(right?right.hp:100)+"%";}
+function paint(){fighters.forEach(f=>{const el=$("fighter-"+f.id);if(!el)return;el.querySelector(".health-fill").style.width=f.hp+"%";el.classList.toggle("out",f.hp<=0);if(f.hp<=0)el.style.pointerEvents="none"});updateBattleHud()}
 function living(){return fighters.filter(f=>f.hp>0)}
 function tick(){if(!running||ended)return;if(remaining<=1){remaining=0;$("clock").textContent=fmt(0);const champion=[...fighters].sort((a,b)=>b.hp-a.hp)[0];fighters.forEach(f=>f.hp=0);paint();finish(champion);return;}remaining--;const floor=100*remaining/totalDuration;fighters.forEach(f=>{f.hp=Math.min(f.hp,floor)});paint();$("clock").textContent=fmt(remaining);}
 function attack(){
