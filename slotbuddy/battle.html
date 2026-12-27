@@ -171,6 +171,15 @@ function placeFighters(){
   const sameSet=inputs.length<distinctAnimals.length&&key.split("|").sort().join("|")===previousLineup.split("|").sort().join("|");
   if(key!==previousLineup&&!sameSet){shuffledAnimals=candidate;break}
  }
+ // If random retries still chose the same species set, force one fresh species.
+ if(inputs.length<distinctAnimals.length&&previousLineup){
+  const previousSet=previousLineup.split("|").sort().join("|");
+  if(lineupKey(shuffledAnimals).split("|").sort().join("|")===previousSet){
+   const previousSpecies=new Set(previousLineup.split("|"));
+   const replacement=distinctAnimals.find(animal=>!previousSpecies.has(animal.e));
+   if(replacement)shuffledAnimals[shuffledAnimals.length-1]=replacement;
+  }
+ }
  let chosenKey=lineupKey(shuffledAnimals);
  if(chosenKey===previousLineup&&shuffledAnimals.length>1){
   shuffledAnimals.push(shuffledAnimals.shift());
