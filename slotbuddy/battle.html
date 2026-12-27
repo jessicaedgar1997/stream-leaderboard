@@ -127,6 +127,101 @@
  .clock{top:29%}
 }
 
+
+/* 2D comic-book arena pass: inked animal art, bold neon ring and action FX */
+#arena{
+ background:
+  radial-gradient(ellipse at 50% 5%,#283e9b88 0,transparent 45%),
+  radial-gradient(ellipse at 10% 12%,#29d8ff88 0,transparent 24%),
+  radial-gradient(ellipse at 90% 12%,#ff36b988 0,transparent 24%),
+  repeating-radial-gradient(circle at 50% 40%,#ffffff0b 0 1px,transparent 2px 7px),
+  linear-gradient(180deg,#090b2b 0%,#191044 56%,#090a25 100%)!important;
+}
+#arena .arena-lights{background:
+ linear-gradient(118deg,transparent 0 12%,#27cfff33 17%,transparent 29%),
+ linear-gradient(242deg,transparent 0 12%,#ff39b933 17%,transparent 29%),
+ radial-gradient(ellipse at 9% 12%,#fff 0 1%,#31dfff99 2%,transparent 12%),
+ radial-gradient(ellipse at 91% 12%,#fff 0 1%,#ff4ac899 2%,transparent 12%),
+ radial-gradient(ellipse at 31% 4%,#ff49c988 0 1%,transparent 11%),
+ radial-gradient(ellipse at 69% 4%,#3bdcff99 0 1%,transparent 11%)}
+#arena .arena-crowd{opacity:.94;filter:contrast(1.25);background:
+ radial-gradient(ellipse at 12% 54%,#08091f 0 2.4%,transparent 2.9%),
+ radial-gradient(ellipse at 20% 45%,#151333 0 2.7%,transparent 3.2%),
+ radial-gradient(ellipse at 29% 56%,#090a22 0 2.8%,transparent 3.3%),
+ radial-gradient(ellipse at 40% 47%,#17143a 0 2.5%,transparent 3%),
+ radial-gradient(ellipse at 51% 56%,#090a22 0 2.8%,transparent 3.3%),
+ radial-gradient(ellipse at 62% 47%,#17143a 0 2.6%,transparent 3.1%),
+ radial-gradient(ellipse at 73% 55%,#090a22 0 2.8%,transparent 3.3%),
+ radial-gradient(ellipse at 84% 46%,#17143a 0 2.7%,transparent 3.2%),
+ radial-gradient(ellipse at 94% 55%,#090a22 0 2.6%,transparent 3.1%),
+ repeating-linear-gradient(90deg,transparent 0 17px,#6e3b9a44 18px 20px,transparent 21px 34px),
+ linear-gradient(180deg,transparent 0%,#08091f 82%)}
+#arena .arena-floor{background:
+ radial-gradient(ellipse at 50% 0%,#fff9 0,transparent 45%),
+ linear-gradient(90deg,#ff39b966,#5142a8aa 48%,#35d9ff66),
+ repeating-linear-gradient(90deg,transparent 0 23%,#ffffff25 23.3% 23.8%),
+ linear-gradient(180deg,#e5e8ff 0%,#5965bd 15%,#151c55 100%);
+ border-top:5px solid #fff!important;box-shadow:0 -8px 26px #ff39b977,0 0 20px #36dfff55}
+#arena .ring-ropes{
+ background:linear-gradient(to bottom,
+ transparent 0 8%,#ff16a8 8.5%,#ffe4f7 9.2%,#a90068 11%,transparent 12% 36%,
+ #168cff 36.5%,#e0fbff 37.2%,#07519d 39%,transparent 40% 64%,
+ #ff16a8 64.5%,#ffe4f7 65.2%,#a90068 67%,transparent 68% 100%)!important;
+ filter:drop-shadow(0 4px 2px #000e) drop-shadow(0 0 5px #ff39b966)!important;
+}
+#arena .fighter{filter:drop-shadow(0 8px 0 #090611) drop-shadow(0 14px 9px #000d)!important}
+#arena .fighter .animal-svg{
+ filter:drop-shadow(-2px -2px 0 #160d20) drop-shadow(2px -2px 0 #160d20)
+        drop-shadow(-2px 2px 0 #160d20) drop-shadow(2px 2px 0 #160d20)
+        drop-shadow(0 9px 0 #090611) drop-shadow(0 15px 8px #000e)
+        saturate(1.48) contrast(1.16)!important;
+}
+#arena .animal-svg .body-shape,#arena .animal-svg .head-shape,
+#arena .animal-svg .arm-shape,#arena .animal-svg .limb{
+ stroke:#130b1b!important;stroke-width:2.7!important;stroke-linejoin:round;
+}
+#arena .animal-svg .fur-highlight{stroke:#fff1d9!important;stroke-width:2.4!important;opacity:.9!important}
+#arena .animal-svg .fur-texture{stroke:#241321!important;stroke-width:1.55!important;opacity:.72!important}
+#arena .animal-svg .brow{stroke:#170b19!important;stroke-width:3.4!important}
+#arena .animal-svg .eye{stroke:#100817!important;stroke-width:1.7!important}
+#arena .animal-svg .snout{stroke:#1a1020!important;stroke-width:2.4!important}
+#arena .fighter:not(.face-left) .glove-left path:first-child,
+#arena .fighter:not(.face-left) .glove-right path:first-child{fill:#ff16a8!important}
+#arena .fighter.face-left .glove-left path:first-child,
+#arena .fighter.face-left .glove-right path:first-child{fill:#087cff!important}
+#arena .fighter .glove-left path:nth-child(2),
+#arena .fighter .glove-right path:nth-child(2){stroke:#fff!important;stroke-width:4!important;opacity:.9}
+#arena .fighter.strike .punch-arm,
+#arena .fighter.strike .left-punch-arm{
+ transform-box:fill-box;transform-origin:50% 28%;
+ animation:comic-2d-punch .48s cubic-bezier(.16,.78,.2,1)!important;
+}
+#arena .fighter.strike .glove-left,
+#arena .fighter.strike .glove-right{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 9px #ff39b9)}
+#arena .fighter.hit .animal-svg{filter:brightness(1.35) saturate(1.6) drop-shadow(0 0 9px #fff)!important}
+#arena .fighter.impact:after{
+ content:"POW!"!important;left:50%;top:32%;font-size:clamp(1rem,2.4vw,1.8rem);
+ padding:7px 13px;border:3px solid #fff;border-radius:9px;
+ background:#ffdf36;color:#21102b;font-weight:1000;font-style:italic;
+ text-shadow:2px 2px 0 #fff;box-shadow:4px 5px 0 #1b1028,0 0 18px #ff39b9;
+ transform:rotate(-12deg);animation:comic-pow .42s ease-out forwards;
+}
+@keyframes comic-2d-punch{
+ 0%,100%{transform:rotate(0) translate(0,0)}
+ 28%{transform:rotate(-13deg) translate(3px,-3px)}
+ 52%,65%{transform:rotate(-42deg) translate(18px,-9px) scale(1.08)}
+ 84%{transform:rotate(-8deg) translate(2px,0)}
+}
+#arena .versus-mark{font-family:Impact,system-ui,sans-serif;font-style:italic;transform:rotate(-7deg);text-shadow:3px 3px 0 #ff159f,-3px -3px 0 #159fff,0 0 17px #fff}
+#arena .hud-player{border:3px solid #fff;background:linear-gradient(100deg,#25113e,#101331);box-shadow:0 5px 0 #07091c,0 0 14px #ff39b966}
+#arena .hud-player.left{border-color:#ff68ca}
+#arena .hud-player.right{border-color:#55dfff}
+#arena .hud-player.left .hud-meter i{background:linear-gradient(90deg,#ffb0e2,#ff16a8)!important}
+#arena .hud-player.right .hud-meter i{background:linear-gradient(90deg,#087cff,#7cf0ff)!important}
+@media(max-width:650px){
+ #arena .fighter .animal-svg{filter:drop-shadow(-1px -1px 0 #160d20) drop-shadow(1px 1px 0 #160d20) drop-shadow(0 10px 6px #000e) saturate(1.4) contrast(1.12)!important}
+}
+
 </style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
