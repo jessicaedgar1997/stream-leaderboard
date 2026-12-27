@@ -222,6 +222,20 @@
  #arena .fighter .animal-svg{filter:drop-shadow(-1px -1px 0 #160d20) drop-shadow(1px 1px 0 #160d20) drop-shadow(0 10px 6px #000e) saturate(1.4) contrast(1.12)!important}
 }
 
+
+/* Shadow cleanup: keep inked 2D edges, remove oversized dark silhouettes */
+#arena .fighter,
+#arena .fighter .animal-svg{
+ filter:none!important;
+}
+#arena .fighter.hit .animal-svg{
+ filter:brightness(1.16) saturate(1.25)!important;
+}
+@media(max-width:650px){
+ #arena .fighter,
+ #arena .fighter .animal-svg{filter:none!important}
+}
+
 </style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
