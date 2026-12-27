@@ -355,10 +355,10 @@ function placeFighters(){
    <defs>
     <linearGradient id="fur-${f.id}" x1="0" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="var(--lightfur)"/><stop offset=".18" stop-color="var(--fur)"/><stop offset=".42" stop-color="var(--fur)"/><stop offset=".72" stop-color="var(--mark)"/><stop offset="1" stop-color="#171321"/></linearGradient>
     <linearGradient id="belly-${f.id}" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".22" stop-color="var(--lightfur)"/><stop offset=".72" stop-color="var(--fur)"/><stop offset="1" stop-color="var(--mark)"/></linearGradient>
-    <radialGradient id="shine-${f.id}" cx="28%" cy="15%" r="82%"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".28" stop-color="#fff" stop-opacity=".18"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#080612" stop-opacity=".32"/></radialGradient>
-    <filter id="depth-${f.id}" x="-35%" y="-30%" width="175%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="blur"/><feOffset in="blur" dx="3" dy="5" result="offset"/><feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".48"/></feComponentTransfer><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="shine-${f.id}" cx="28%" cy="15%" r="82%"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".28" stop-color="#fff" stop-opacity=".18"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#080612" stop-opacity=".08"/></radialGradient>
+    
    </defs>
-   <g class="animal-art" stroke-linejoin="round" filter="url(#depth-${f.id})">
+   <g class="animal-art" stroke-linejoin="round">
     ${tail}
     <!-- Broad animal chest, tapered waist and powerful haunches -->
     <path class="body-shape" fill="url(#fur-${f.id})" d="${bodyPath}"/><path d="M59 91Q65 75 83 78Q98 69 116 82Q129 94 127 113Q116 96 99 96Q79 89 59 108Z" fill="url(#shine-${f.id})" pointer-events="none"/>
