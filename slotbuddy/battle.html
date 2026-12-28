@@ -258,6 +258,19 @@
 .fighter.face-left .animal-svg .animal-art{transform:scaleX(-1);transform-origin:90px 95px}
 @media(max-width:650px){.fighter{width:112px}.animal-svg{width:112px;height:128px}.fighter-name{width:105px}}
 
+
+/* Full rebuild: large upright animal boxers rather than the old toy-sized figures */
+.fighter{width:250px;min-height:260px}
+.animal-svg{width:238px;height:260px;margin:0 auto;overflow:visible;filter:drop-shadow(0 12px 7px #080411dd) saturate(1.12) contrast(1.08)}
+.fighter .health{top:-29px}
+.fighter .fighter-name{top:-52px}
+.fighter.face-left .animal-art{transform:scaleX(-1);transform-origin:110px 120px}
+.animal-svg .body-shape,.animal-svg .head-shape,.animal-svg .arm-shape,.animal-svg .limb,.animal-svg .paw{paint-order:stroke fill}
+.animal-svg .fur-texture{opacity:.8;stroke-width:2}
+.animal-svg .left-punch-arm,.animal-svg .punch-arm{transform-box:view-box}
+.animal-svg .glove-left,.animal-svg .glove-right{filter:drop-shadow(1px 3px 2px #070511aa)}
+@media(max-width:700px){.fighter{width:150px;min-height:190px}.animal-svg{width:158px;height:178px}.fighter .fighter-name{width:108px}}
+
 </style></head><body>
 <header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="../">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><button class="sgh-status" id="globalKickStatus">SIGN IN</button><nav class="sgh-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../cozies/">Cozies</a><a href="./bonus-hunt.html">Bonus Hunt</a><a href="./giveaway.html">Keyword Giveaway</a><a href="./name-wheel.html">Wheel of Names</a><a href="./guess-the-balance.html">Guess the Balance</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="./dashboard.html">Dashboard</a><a href="./battle.html" aria-current="page">Battle</a></nav></div></header>
 <main class="wrap"><section class="panel"><h1 style="margin:0;color:var(--pink)">🐾 Animal Battle Arena 💙</h1><p class="muted">Add your chatters, give them random animal fighters, and let the arena decide who takes the crown!</p>
@@ -393,57 +406,74 @@ function placeFighters(){
   const chestPath=(bear||panda)?'M76 91Q91 83 106 91Q121 111 113 143Q100 157 85 146Q69 132 72 108Q72 98 76 91Z':
    (wolf||fox)?'M80 91Q91 86 102 91Q112 111 105 139L91 149L78 138Q71 112 80 91Z':
    'M78 91Q91 83 105 91Q119 109 111 137Q101 151 87 145Q70 132 73 108Q74 97 78 91Z';
-  const svg=`<svg class="animal-svg" viewBox="0 0 180 190" role="img" aria-label="Upright ${e} boxer">
+  const headBase=(wolf||fox||raccoon)?'<path d="M72 61L55 12L91 38Q112 18 137 36L170 13L160 65L180 88Q154 119 116 119Q81 112 72 61Z"/>':
+   (lion)?'<path d="M65 63Q49 18 94 13Q125 -2 151 19Q181 17 181 64L193 88Q170 124 123 126Q75 119 65 63Z"/>':
+   (tiger)?'<path d="M73 60L61 26L91 39Q112 15 139 37L166 27L157 68Q159 111 117 120Q78 110 73 60Z"/>':
+   (rabbit)?'<path d="M73 64Q72 24 111 22Q154 22 164 65Q166 109 121 120Q80 111 73 64Z"/>':
+   '<path d="M68 62Q61 19 104 18Q143 9 166 39Q185 75 159 105Q139 126 111 119Q73 111 68 62Z"/>';
+  const earArt=(rabbit)?'<path d="M91 42Q58 -42 77 -39Q103 -33 111 39Z M132 39Q139 -42 162 -33Q178 -19 148 48Z" fill="url(#furcoat)" stroke="#251b2c" stroke-width="5"/><path d="M84 16Q73 -20 81 -25Q94 -14 103 27ZM143 24Q151 -18 161 -19Q164 -3 151 32Z" fill="var(--lightfur)"/>':
+   (koala||panda||bear)?'<circle cx="77" cy="52" r="24" fill="url(#furcoat)" stroke="#251b2c" stroke-width="5"/><circle cx="158" cy="52" r="24" fill="url(#furcoat)" stroke="#251b2c" stroke-width="5"/><circle cx="77" cy="52" r="13" fill="var(--lightfur)"/><circle cx="158" cy="52" r="13" fill="var(--lightfur)"/>':
+   (lion)?'<path d="M75 53Q54 12 92 27L110 48ZM139 47L164 19Q193 12 173 59Z" fill="url(#furcoat)" stroke="#251b2c" stroke-width="5"/>':
+   '<path d="M76 54L61 7L103 39ZM140 39L174 7L163 58Z" fill="url(#furcoat)" stroke="#251b2c" stroke-width="5"/>';
+  const muzzleArt=(pig)?'<ellipse cx="145" cy="83" rx="29" ry="23" fill="#f2a2b7" stroke="#382633" stroke-width="4"/><ellipse cx="135" cy="82" rx="4" ry="8" fill="#7f4055"/><ellipse cx="155" cy="82" rx="4" ry="8" fill="#7f4055"/>':
+   (wolf||fox||raccoon||tiger||lion)?'<path d="M111 74Q148 62 172 86Q160 111 124 105L103 91Z" fill="var(--lightfur)" stroke="#302332" stroke-width="4"/>':
+   (croc)?'<path d="M107 73Q155 67 185 91L171 111L112 104Z" fill="var(--lightfur)" stroke="#302332" stroke-width="4"/>':
+   '<ellipse cx="137" cy="87" rx="30" ry="23" fill="var(--lightfur)" stroke="#302332" stroke-width="4"/>';
+  const svg=`<svg class="animal-svg" viewBox="0 0 220 240" role="img" aria-label="Detailed upright ${e} boxer">
    <defs>
-    <linearGradient id="fur-${f.id}" x1="0" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="var(--lightfur)"/><stop offset=".18" stop-color="var(--fur)"/><stop offset=".42" stop-color="var(--fur)"/><stop offset=".72" stop-color="var(--mark)"/><stop offset="1" stop-color="#171321"/></linearGradient>
-    <linearGradient id="belly-${f.id}" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".22" stop-color="var(--lightfur)"/><stop offset=".72" stop-color="var(--fur)"/><stop offset="1" stop-color="var(--mark)"/></linearGradient>
-    <radialGradient id="shine-${f.id}" cx="28%" cy="15%" r="82%"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".28" stop-color="#fff" stop-opacity=".18"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#080612" stop-opacity=".08"/></radialGradient>
-    
+    <linearGradient id="furcoat-${f.id}" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="var(--lightfur)"/><stop offset=".24" stop-color="var(--fur)"/><stop offset=".67" stop-color="var(--fur)"/><stop offset="1" stop-color="var(--mark)"/></linearGradient>
+    <linearGradient id="shorts-${f.id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${f.id%2===0?"#ff35b8":"#168cf4"}"/><stop offset="1" stop-color="${f.id%2===0?"#bd087a":"#064baf"}"/></linearGradient>
+    <linearGradient id="glove-${f.id}" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="${f.id%2===0?"#ff79d2":"#69caff"}"/><stop offset=".45" stop-color="${f.id%2===0?"#f20b9b":"#0877ec"}"/><stop offset="1" stop-color="${f.id%2===0?"#8e075d":"#063f9a"}"/></linearGradient>
+    <radialGradient id="furshine-${f.id}" cx="25%" cy="15%" r="90%"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#090611" stop-opacity=".3"/></radialGradient>
    </defs>
-   <g class="animal-art" stroke-linejoin="round">
-    ${tail}
-    <!-- Broad animal chest, tapered waist and powerful haunches -->
-    <path class="body-shape" fill="url(#fur-${f.id})" d="${bodyPath}"/><path d="M59 91Q65 75 83 78Q98 69 116 82Q129 94 127 113Q116 96 99 96Q79 89 59 108Z" fill="url(#shine-${f.id})" pointer-events="none"/>
-    <path class="belly-shape" fill="url(#belly-${f.id})" d="${chestPath}"/>
-    <path class="anatomy-shadow" d="M55 91Q64 76 79 83Q88 94 79 111Q68 116 59 108Z M108 83Q125 76 132 94L124 111Q112 115 104 101Z"/>
-    <path class="muscle-line" d="M62 91Q70 85 78 91M113 91Q122 85 129 92M76 119Q90 127 108 119M82 142Q92 147 103 141"/>
-    <path class="fur-texture" d="M59 91q-5 9-3 18m9-24q-4 8-3 14m52-8q7 8 6 17m-9-25q6 5 7 11M79 99q-3 12 1 20m19-17q5 12 2 22M82 137q8 5 16 2"/>
-    ${spots}
-    <!-- Bent rear legs and broad animal paws -->
-    <path class="limb" fill="url(#fur-${f.id})" d="M67 129Q53 139 55 158Q53 174 72 177L89 171L91 145Z"/>
-    <path class="limb" fill="url(#fur-${f.id})" d="M107 133Q122 140 126 158Q132 174 149 170L151 160Q139 143 127 126Z"/>
-    <path class="paw" d="M53 164Q67 156 87 168L91 180Q76 190 57 181Z"/>
-    <path class="paw" d="M125 162Q139 155 153 164L157 176Q140 187 126 178Z"/>
-    <path class="fur-detail" d="M62 158l8 4m-4 7 8 3m54-13-8 4m13 5-8 4"/>
-    <path class="toe-line" d="M62 174l2 7m8-8 1 8m9-7-1 7m51-9-1 8m9-9 1 8m8-7 2 7"/>
-    <path class="fur-highlight" d="M58 101q-5 14 1 25m9-40q-5 6-5 12m58-10q7 9 6 17M72 146q9 8 17 8"/>
-    <!-- Forelegs bent like a boxer, but shaped as furry animal limbs -->
+   <g class="animal-art" stroke-linecap="round" stroke-linejoin="round">
+    ${tail?'<path class="tail" d="M65 177Q25 192 19 155Q13 127 38 119" fill="none" stroke="var(--fur)" stroke-width="'+((lion||fox||raccoon)?23:15)+'"/>':""}
+    <!-- grounded, muscular legs and oversized paws -->
+    <path class="limb" d="M77 159Q57 178 62 207L55 222Q70 235 101 226L111 207L119 165Z" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+    <path class="limb" d="M128 161Q153 178 153 207L169 222Q155 236 125 226L112 207L107 167Z" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+    <path class="paw" d="M54 215Q72 207 102 220L106 234Q82 244 53 234Z" fill="var(--fur)" stroke="#241a24" stroke-width="4"/>
+    <path class="paw" d="M127 219Q151 206 173 215L179 234Q151 245 128 234Z" fill="var(--fur)" stroke="#241a24" stroke-width="4"/>
+    <path d="M67 229l2 7m13-8 1 8m13-8-1 7m43-8-1 8m14-8 2 8m10-9 2 8" stroke="var(--mark)" stroke-width="3" fill="none"/>
+    <!-- broad chest, tapered waist, and furred torso -->
+    <path class="body-shape" d="M75 94Q54 105 56 137L62 178Q82 194 111 183Q143 195 160 176L164 137Q165 104 144 94Q110 78 75 94Z" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+    <path d="M77 112Q109 96 143 112L137 165Q111 185 82 164Z" fill="var(--lightfur)" opacity=".5"/>
+    <path d="M88 119Q109 111 130 120Q141 142 130 166Q109 181 89 165Q76 143 88 119Z" fill="url(#furshine-${f.id})"/>
+    <path class="fur-texture" d="M68 119l-5 17m13-27-3 16m84-7 6 17m-15-28 5 15M81 148l4 12m51-12-4 12m-30-30v18m15-18v18" fill="none" stroke="var(--mark)" stroke-width="2.2"/>
+    <path d="M88 131q20 9 41 0M92 151q17 8 33 0" fill="none" stroke="var(--mark)" stroke-width="2" opacity=".6"/>
+    <!-- boxing shorts and waistband -->
+    <path d="M62 168Q109 183 160 166L170 206Q151 216 121 205L109 193L97 207Q71 215 53 202Z" fill="url(#shorts-${f.id})" stroke="#101322" stroke-width="5"/>
+    <path d="M62 170Q109 185 160 168L163 183Q109 198 58 184Z" fill="#fff" stroke="#182039" stroke-width="3"/>
+    <path d="M110 185L110 198" stroke="#fff" stroke-width="3"/>
+    <!-- furry arms bent into a boxing guard; gloves are attached to forearms -->
     <g class="left-punch-arm">
-     <path class="arm-shape" fill="url(#fur-${f.id})" d="M68 82Q55 75 47 88L34 104Q25 116 35 128Q44 137 55 124L76 105Z"/>
-     <path class="paw" d="M29 111Q16 105 14 119Q14 135 32 139Q47 138 49 123Z"/>
-     <path class="toe-line" d="M23 121q4 3 7 2m2 7q4-1 7-5"/><g class="glove-left"><path d="M17 108Q12 98 22 91Q34 84 44 94L50 107Q53 119 43 127L31 133Q17 130 17 118Z" fill="${f.id%2===0?"#167be8":"#ff39b9"}" stroke="#f5f7ff" stroke-width="2.4"/><path d="M19 111Q31 117 48 108" fill="none" stroke="#ffffff99" stroke-width="3" stroke-linecap="round"/><path d="M20 128l-1 8 18 5 9-8" fill="${f.id%2===0?"#0d4fa4":"#c21883"}" stroke="#dbeafe" stroke-width="1.5"/><ellipse cx="31" cy="101" rx="8" ry="4" fill="#ffffff55"/></g>
+     <path class="arm-shape" d="M72 104Q49 99 39 119L27 145Q23 162 42 169Q55 169 63 150L88 133Z" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+     <path class="glove-left" d="M17 132Q7 115 24 104Q44 91 58 108Q69 124 56 143Q42 159 25 150Z" fill="url(#glove-${f.id})" stroke="#fff" stroke-width="4"/>
+     <path d="M16 135Q37 146 61 128" fill="none" stroke="#fff" stroke-width="4"/>
+     <path d="M22 151l-2 11 30 7 10-15" fill="#092b68" stroke="#fff" stroke-width="3"/>
+     <path d="M24 114q12-12 25-5" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
     </g>
     <g class="punch-arm">
-     <path class="arm-shape" fill="url(#fur-${f.id})" d="M111 82Q126 74 136 88L150 104Q161 117 150 129Q140 137 129 123L105 105Z"/>
-     <path class="paw" d="M146 110Q161 104 166 119Q166 135 148 139Q133 137 132 122Z"/>
-     <path class="toe-line" d="M145 121q4 3 7 2m-8 7q4-1 7-5"/><g class="glove-right"><path d="M128 108Q125 97 137 91Q151 85 161 97L166 111Q169 124 157 132L144 134Q130 130 128 118Z" fill="${f.id%2===0?"#167be8":"#ff39b9"}" stroke="#f5f7ff" stroke-width="2.4"/><path d="M131 111Q146 118 165 108" fill="none" stroke="#ffffff99" stroke-width="3" stroke-linecap="round"/><path d="M132 128l-1 8 18 5 12-9" fill="${f.id%2===0?"#0d4fa4":"#c21883"}" stroke="#dbeafe" stroke-width="1.5"/><ellipse cx="145" cy="101" rx="8" ry="4" fill="#ffffff55"/></g>
+     <path class="arm-shape" d="M145 104Q168 97 179 119L192 144Q197 162 178 169Q165 168 157 150L132 133Z" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+     <path class="glove-right" d="M164 132Q156 115 173 104Q193 91 207 108Q218 124 205 143Q191 159 174 150Z" fill="url(#glove-${f.id})" stroke="#fff" stroke-width="4"/>
+     <path d="M162 135Q184 146 210 128" fill="none" stroke="#fff" stroke-width="4"/>
+     <path d="M169 151l-2 11 30 7 10-15" fill="#092b68" stroke="#fff" stroke-width="3"/>
+     <path d="M173 114q12-12 25-5" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
     </g>
-    <!-- Animal head and species-specific ears -->
-    <g class="head-group" transform="translate(20 9) scale(.78)">
-     ${ears}
-     <path class="head-shape" fill="url(#fur-${f.id})" d="${headShape.match(/d="([^"]+)"/)?.[1]||'M61 45Q60 14 96 13Q132 14 134 47Q132 78 99 82Q66 78 61 45Z'}"/><ellipse cx="91" cy="27" rx="24" ry="11" fill="url(#shine-${f.id})" opacity=".82" pointer-events="none"/>
-     ${faceMarks}
-     ${muzzle}
-     ${whiskers}
-     ${cheekDetail}
-     <ellipse class="nose" cx="${pig||cow?121:croc?151:137}" cy="${pig||cow?52:57}" rx="${pig||cow?4:croc?5:5}" ry="4"/>
-     <ellipse class="eye" cx="87" cy="42" rx="4.5" ry="5"/><circle class="eye-glint" cx="88" cy="41" r="1.5"/>
-     <ellipse class="eye" cx="113" cy="42" rx="4.5" ry="5"/><circle class="eye-glint" cx="114" cy="41" r="1.5"/>
-     <path class="fur-texture" d="M76 48l5 2m-4 5 5 1m36-8 5-2m-4 7 5-1"/>
-     <path class="muzzle-shadow" d="M104 60Q115 66 128 59Q124 74 112 73Q103 70 104 60Z"/>
-     <path class="brow" d="M81 35q7-5 13 0m13 0q7-5 13 0"/>
-     <path class="mouth" d="M105 65q8 7 15 0"/>
-     ${maneRays}
+    <!-- large species-specific head with sculpted muzzle and ears -->
+    <g class="head-group">
+     ${earArt}
+     <path class="head-shape" d="${headBase.match(/d="([^"]+)"/)?.[1]||'M68 62Q61 19 104 18Q143 9 166 39Q185 75 159 105Q139 126 111 119Q73 111 68 62Z'}" fill="url(#furcoat-${f.id})" stroke="#241a24" stroke-width="5"/>
+     <path d="M79 46Q106 20 146 44" fill="none" stroke="url(#furshine-${f.id})" stroke-width="13" opacity=".75"/>
+     ${(tiger)?'<path d="M79 48l19 13-16 9m38-22 17 13-13 10m-43 16 15-2m32 0 15 2" stroke="var(--mark)" stroke-width="7" fill="none"/>':""}
+     ${(panda)?'<ellipse cx="91" cy="69" rx="17" ry="22" fill="#29232e" transform="rotate(-20 91 69)"/><ellipse cx="139" cy="69" rx="17" ry="22" fill="#29232e" transform="rotate(20 139 69)"/>':""}
+     ${muzzleArt}
+     <ellipse class="eye" cx="98" cy="63" rx="7" ry="9" fill="#171321"/><circle cx="100" cy="60" r="2.6" fill="#fff"/>
+     <ellipse class="eye" cx="139" cy="63" rx="7" ry="9" fill="#171321"/><circle cx="141" cy="60" r="2.6" fill="#fff"/>
+     <path d="M89 49Q98 43 108 49M130 49Q141 43 150 49" fill="none" stroke="#241a24" stroke-width="5"/>
+     <path d="M132 91Q145 99 158 89" fill="none" stroke="#241a24" stroke-width="3"/>
+     <path d="M92 89l-11 7 12 0m58-7 11 7-12 0" fill="none" stroke="var(--lightfur)" stroke-width="4"/>
+     <path d="M82 108l-9 6 11 0m69-6 9 6-11 0" fill="none" stroke="var(--lightfur)" stroke-width="4"/>
+     <path d="M108 105q10 7 19 0" fill="none" stroke="#241a24" stroke-width="3"/>
     </g>
    </g>
   </svg>`;
