@@ -118,6 +118,8 @@ async function loadBonuses(){
  finally{coziesRefreshInFlight=false;if(coziesRefreshQueued&&coziesMutationsInFlight===0){coziesRefreshQueued=false;loadBonuses();}}
 }
 async function checkOrganizer(){
+ // Public queue and standings must load even when the visitor is signed out.
+ await loadBonuses();
  const key=localStorage.getItem(SESSION_KEY);
  if(!key){$("loginStatus").textContent="Sign in with Kick on SlotBuddy to add bonuses. Everyone can view the standings.";$("signInPrompt").classList.remove("hidden");return;}
  try{
