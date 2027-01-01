@@ -143,7 +143,7 @@ window.submitCoziesQueuedBonus=async id=>{
  const spinAmount=parseCoziesBet(spin),payoutAmount=Number(payout);
  if(!Number.isFinite(spinAmount)||spinAmount<0||spinAmount>1000000000||!Number.isFinite(payoutAmount)||payoutAmount<0||payoutAmount>1000000000){$("loginStatus").textContent="Enter valid bet and payout amounts.";return;}
  const caller_name=String(item.username||"").trim().replace(/^@/,"");
- const bonus_name=String(item.game_name||"").replace(/^\\$\\(urlencode\\s*/i,"").replace(/\\)$/,"");
+ const bonus_name=String(item.game_name||"").replace(/^\$\(urlencode\s*/i,"").replace(/\)$/,"");
  const sessionKey=organizerSession;
  if(button){button.disabled=true;button.textContent="ADDING…";}
  $("loginStatus").textContent="Adding @"+caller_name+"’s bonus to Cozies…";
