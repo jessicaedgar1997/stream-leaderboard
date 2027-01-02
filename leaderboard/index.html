@@ -169,7 +169,7 @@ function renderWagerFunding(value){
  const income=Math.max(0,Number(value)||0);
  currentWagerIncome=income;
  const matched=Math.min(income,75);
- const total=income+matched;
+ const total=Math.min(150,income*2);
  const fmt=n=>"$"+Number(n).toFixed(2);
  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
  set("publicWagerIncome",fmt(income));
