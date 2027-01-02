@@ -56,7 +56,12 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 #site-global-header nav.sgh-links>a[aria-current="page"],.site-global-header nav.sgh-links>a[aria-current="page"]{background:linear-gradient(105deg,#ff39b9 0%,#65dfff 100%)!important;color:#111!important;border:2px solid #fff!important;box-shadow:0 0 9px #ff39b9,0 0 19px #65dfff,0 0 30px rgba(255,57,185,.72)!important}
 </style><script id="slotbuddy-nav-active-final">(function(){function mark(){var nav=document.querySelector('#site-global-header nav.sgh-links');if(!nav)return;var clean=function(p){return p.replace(/index[.]html?$/i,'').replace(/[/]+$/,'')||'/'};var current=clean(location.pathname);nav.querySelectorAll('a[href]').forEach(function(a){a.removeAttribute('aria-current');try{var u=new URL(a.getAttribute('href'),location.href);if(u.origin===location.origin&&clean(u.pathname)===current)a.setAttribute('aria-current','page')}catch(e){}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();window.addEventListener('pageshow',mark)})();</script></head><body><header class="site-global-header" id="site-global-header"><div class="sgh-inner"><a class="sgh-brand" href="https://jessicaedgar1997.github.io/stream-leaderboard/">👑 <span class="pink">JESSICA</span><span class="blue">EDGAR1997</span></a><nav class="sgh-links" aria-label="Main site navigation"><a href="https://jessicaedgar1997.github.io/stream-leaderboard/">Home</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/leaderboard/">Leaderboard</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/cozies/">Cozies</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/giveaway.html">Keyword Giveaway</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/name-wheel.html">Wheel of Names</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/">Tournament</a><a href="https://jessicaedgar1997.github.io/stream-leaderboard/tournament/predictions/">Bracket Guesses</a><a id="globalDashboardLink" href="https://jessicaedgar1997.github.io/stream-leaderboard/slotbuddy/dashboard.html" hidden>Dashboard</a></nav><button class="sgh-status" id="globalKickStatus" type="button">SIGN IN WITH KICK</button></div></header><nav class="hub-nav" aria-label="JessicaEdgar1997 main navigation"><a class="hub-brand" href="../">👑 <span>JESSICAEDGAR1997</span></a><div class="hub-links"><a href="../">Home</a><a href="../leaderboard/">Leaderboard</a><a href="../slotbuddy/bonus-hunt.html">Bonus Hunt</a><a href="../slotbuddy/guess-the-balance.html">Guess the Balance</a><a href="../slotbuddy/giveaway.html">Keyword Giveaway</a><a href="../tournament/">Tournament</a><a href="../tournament/predictions/">Bracket Guesses</a><a href="../cozies/">Cozies</a></div></nav><main class="wrap">
 <header class="hero"><div class="eyebrow">👑 Stream leaderboard 👑</div><h1>TOP SUPPORTERS <span>SO FAR!</span></h1><p class="sub">Sky blue • Hot pink • Big leaderboard energy</p></header>
-<section class="funding-note" aria-label="Prize funding notice"><strong>💗 I’m covering $75 of the $150 prize pool.</strong><span>The other $75 is coming from the income wager. 💙</span></section>\n<section class="panel countdown" aria-label="Event countdown">
+<section class="funding-note" aria-label="Prize funding notice">
+<strong>💗 I’m covering <span id="jessicaMatchAmount">$0.00</span> of the prize pool.</strong>
+<span>Wager income: <b id="publicWagerIncome">$0.00</b> · My match: <b id="publicWagerMatch">$0.00</b> · Total prize pool: <b id="publicPrizePool">$0.00</b> 💙</span>
+<div style="height:10px;background:#1a2440;border-radius:99px;overflow:hidden;margin-top:12px"><div id="wagerProgressFill" style="height:100%;width:0%;background:linear-gradient(90deg,#ff39b9,#65dfff);border-radius:99px;transition:width .25s"></div></div>
+<small id="wagerProgressText" style="display:block;margin-top:6px;color:#cbd5f5">Wager income goal: $75</small>
+</section>\n<section class="panel countdown" aria-label="Event countdown">
 <h2>⏳ LEADERBOARD COUNTDOWN ⏳</h2>
 <p class="date-range">NOVEMBER 9 – NOVEMBER 23, 2026</p>
 <div id="countdownTimer" class="timer-grid" aria-live="off">
@@ -93,6 +98,13 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 <div class="actions"><button type="button" id="editCountdown" class="ghost">Edit dates</button><button type="button" id="saveCountdown" class="pink" disabled>Save dates</button></div>
 <p class="foot" style="text-align:left;margin-bottom:0">Changes update the public leaderboard timer for everyone.</p>
 </div>
+<div class="panel" style="padding:14px;margin:12px 0;background:#10162b">
+<h3 style="margin:0 0 10px;color:var(--pink)">💰 Update wager income</h3>
+<label for="wagerIncomeInput" class="foot" style="display:block;text-align:left">Current wager income ($)</label>
+<input id="wagerIncomeInput" type="number" min="0" step="0.01" value="0" style="width:100%;margin:5px 0 10px;background:#0d1328;border:1px solid #43577f;color:white;border-radius:10px;padding:11px;min-height:46px">
+<div class="actions"><button type="button" class="pink" id="saveWagerIncome">Save wager income</button></div>
+<p class="foot" style="text-align:left;margin-bottom:0">Your match is calculated automatically, up to $75. The prize pool is wager income plus your match, capped at $150.</p>
+</div>
 <div id="editRows"></div>
 <form id="addForm" class="editrow">
 <input id="newName" required maxlength="60" placeholder="New supporter name">
@@ -104,16 +116,16 @@ button.is-off,.btn.is-off{background:#65dfff!important;color:#081526!important;b
 <p class="foot" id="editorMessage" aria-live="polite">Viewers can see the leaderboard but cannot change it.</p>
 </section>
 
-<section class="panel payout-panel" aria-label="Biweekly prize breakdown" style="margin:18px 0">
-<h2 style="text-align:center;color:var(--blue);margin:4px 0 6px;text-shadow:0 0 12px #35d5ff55">💰 $150 BIWEEKLY PRIZE BREAKDOWN 💰</h2>
-<p style="text-align:center;color:#cbd5f5;margin:0 0 16px">Finish in the top 4 and share the $150 prize pool!</p>
+<section class="panel payout-panel" aria-label="Monthly prize breakdown" style="margin:18px 0">
+<h2 style="text-align:center;color:var(--blue);margin:4px 0 6px;text-shadow:0 0 12px #35d5ff55">💰 MONTHLY PRIZE BREAKDOWN 💰</h2>
+<p style="text-align:center;color:#cbd5f5;margin:0 0 16px">Finish in the top 4 and share the current prize pool!</p>
 <div class="rows">
-<div class="entry"><div class="rank">🥇</div><div class="name">1st Place — $60</div></div>
-<div class="entry"><div class="rank">🥈</div><div class="name">2nd Place — $40</div></div>
-<div class="entry"><div class="rank">🥉</div><div class="name">3rd Place — $30</div></div>
-<div class="entry"><div class="rank">🏅</div><div class="name">4th Place — $20</div></div>
+<div class="entry"><div class="rank">🥇</div><div class="name">1st Place — <span id="payoutFirst">$0.00</span></div></div>
+<div class="entry"><div class="rank">🥈</div><div class="name">2nd Place — <span id="payoutSecond">$0.00</span></div></div>
+<div class="entry"><div class="rank">🥉</div><div class="name">3rd Place — <span id="payoutThird">$0.00</span></div></div>
+<div class="entry"><div class="rank">🏅</div><div class="name">4th Place — <span id="payoutFourth">$0.00</span></div></div>
 </div>
-<p class="foot">Total prize pool: $150 💗💙</p>
+<p class="foot">Total prize pool: <b id="payoutTotal">$0.00</b> 💗💙</p>
 </section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -140,9 +152,10 @@ function toLocalDateValue(value){
  return local.toISOString().slice(0,10);
 }
 async function loadCountdownSettings(){
- const {data,error}=await client.from("leaderboard_countdown_settings").select("start_at,end_at").eq("id",true).maybeSingle();
+ const {data,error}=await client.from("leaderboard_countdown_settings").select("start_at,end_at,wager_income").eq("id",true).maybeSingle();
  if(!error && data){
   activeCountdownSettings={start:new Date(data.start_at),end:new Date(data.end_at)};
+  renderWagerFunding(data.wager_income);
   if(document.getElementById("countdownStartInput")){
    document.getElementById("countdownStartInput").value=toLocalDateValue(data.start_at);
    const inclusiveEndDate=new Date(new Date(data.end_at).getTime()-86400000);
@@ -150,6 +163,27 @@ async function loadCountdownSettings(){
   }
  }
  updateCountdown();
+}
+let currentWagerIncome=0;
+function renderWagerFunding(value){
+ const income=Math.max(0,Number(value)||0);
+ currentWagerIncome=income;
+ const matched=Math.min(income,75);
+ const total=Math.min(150,income+matched);
+ const fmt=n=>"$"+Number(n).toFixed(2);
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ set("publicWagerIncome",fmt(income));
+ set("publicWagerMatch",fmt(matched));
+ set("publicPrizePool",fmt(total));
+ set("jessicaMatchAmount",fmt(matched));
+ set("wagerProgressText",fmt(income)+" of $75 wager income goal reached");
+ const fill=document.getElementById("wagerProgressFill");
+ if(fill)fill.style.width=Math.min(100,(income/75)*100)+"%";
+ const input=document.getElementById("wagerIncomeInput");
+ if(input && document.activeElement!==input)input.value=income.toFixed(2);
+ const payout=[total*.4,total*(40/150),total*.2,total*(20/150)];
+ ["payoutFirst","payoutSecond","payoutThird","payoutFourth"].forEach((id,i)=>set(id,fmt(payout[i])));
+ set("payoutTotal",fmt(total));
 }
 function updateCountdown(){
  const now=Date.now();
@@ -271,6 +305,20 @@ document.getElementById("saveCountdown").addEventListener("click",async()=>{
  editCountdownButton.disabled=false;
  saveCountdownButton.disabled=true;
  msg.textContent="Countdown dates saved! Everyone will see the updated timer.";
+});
+document.getElementById("saveWagerIncome").addEventListener("click",async()=>{
+ const input=document.getElementById("wagerIncomeInput");
+ const msg=document.getElementById("editorMessage");
+ const amount=Number(input.value);
+ if(!Number.isFinite(amount)||amount<0){msg.textContent="Enter a valid wager income amount of zero or more.";return;}
+ const button=document.getElementById("saveWagerIncome");
+ button.disabled=true;
+ try{
+  const result=await leaderboardAdminRequest("update-wager-income",{amount});
+  renderWagerFunding(result.data.wager_income);
+  msg.textContent="Wager income saved! The public funding notice and prize breakdown are updated.";
+ }catch(error){msg.textContent="Wager income save failed: "+error.message;}
+ finally{button.disabled=false;}
 });
 document.getElementById("editRows").addEventListener("click",async e=>{
  const row=e.target.closest(".editrow"); if(!row)return;
